@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SIP</RootNamespace>
+    <AssemblyName>SIP</AssemblyName>
+    <Version>1.0.0</Version>
+    <!-- WPF0001: ThemeMode (tema Fluent terang/gelap) masih ditandai eksperimental. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Hanya sertakan resource bahasa Inggris dari paket NuGet (tanpa folder cs, de, fr, ...). -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Database\SIP_DB.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+  </ItemGroup>
+
+</Project>

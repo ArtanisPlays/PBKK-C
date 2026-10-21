@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PRD SIP — Sistem Informasi Perkembangan</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 17mm 18mm 17mm;
+    @top-right { content: "PRD SIP — Sistem Informasi Perkembangan  |  " counter(page); font: 8.5pt "Segoe UI", Arial, sans-serif; color: #64748b; }
+  }
+  @page :first { @top-right { content: none; } }
+  :root { --navy: #0f1b3d; --blue: #2563eb; --line: #cbd5e1; --soft: #eef2ff; --muted: #475569; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.45 "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 0; }
+  h1, h2, h3 { color: var(--navy); break-after: avoid; }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid var(--blue); }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9.2pt; }
+  th, td { border: 0.75pt solid var(--line); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  tr { break-inside: avoid; }
+  td.id { white-space: nowrap; font-weight: 600; }
+  .must { color: #b91c1c; font-weight: 600; }
+  .should { color: #b45309; font-weight: 600; }
+  .note { background: #f8fafc; border-left: 3pt solid var(--blue); padding: 5pt 8pt; color: var(--muted); font-size: 9pt; margin: 4pt 0 8pt; }
+  pre { font: 9pt/1.4 Consolas, "Courier New", monospace; background: #f1f5f9; border: 0.75pt solid var(--line); padding: 6pt 8pt; margin: 4pt 0 8pt; white-space: pre-wrap; }
+  code { font: 9pt Consolas, "Courier New", monospace; background: #f1f5f9; padding: 0 2pt; }
+  .story { border: 0.75pt solid var(--line); border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 7pt; break-inside: avoid; }
+  .story h3 { margin-top: 0; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .cover .kicker { letter-spacing: 2pt; font-size: 10pt; color: var(--blue); font-weight: 700; }
+  .cover h1 { font-size: 46pt; margin: 4pt 0 0; line-height: 1; }
+  .cover .sub { font-size: 18pt; color: var(--navy); margin: 4pt 0 6pt; }
+  .cover .tag { font-size: 11pt; color: var(--muted); margin-bottom: 26pt; }
+  .cover table { width: 80%; font-size: 10pt; }
+  .cover .foot { margin-top: 20pt; color: var(--muted); font-size: 9pt; }
+  .sign td { height: 22pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">PRODUCT REQUIREMENTS DOCUMENT</div>
+  <h1>SIP</h1>
+  <div class="sub">Sistem Informasi Perkembangan</div>
+  <div class="tag">Aplikasi Desktop Rich UI berbasis WPF, C#, dan SQL Server untuk melacak perkembangan diri</div>
+  <table>
+    <tr><th>Informasi Dokumen</th><th>Deskripsi</th></tr>
+    <tr><td>Nama Produk</td><td>SIP — Sistem Informasi Perkembangan</td></tr>
+    <tr><td>Jenis Dokumen</td><td>Product Requirements Document (PRD)</td></tr>
+    <tr><td>Versi</td><td>1.0 — Rilis awal (implementasi tersedia di folder <code>SIP/</code>)</td></tr>
+    <tr><td>Tanggal</td><td>21 Oktober 2026</td></tr>
+    <tr><td>Platform</td><td>Desktop Windows — WPF</td></tr>
+    <tr><td>Teknologi Utama</td><td>C#, XAML, .NET 10 LTS, SQL Server, ADO.NET (Microsoft.Data.SqlClient), MVVM</td></tr>
+    <tr><td>Referensi</td><td>Struktur PRD SISMA — Sistem Informasi Mahasiswa (contoh dari mata kuliah PBKK)</td></tr>
+  </table>
+  <div class="foot">Dokumen kebutuhan produk untuk acuan desain, implementasi, dan pengujian.</div>
+</section>
+
+<h2>1. Ringkasan Eksekutif</h2>
+<p>SIP (Sistem Informasi Perkembangan) adalah aplikasi desktop serbaguna untuk membantu seseorang merencanakan dan memantau perkembangan dirinya dari waktu ke waktu. SIP tidak menentukan bidang perkembangan secara kaku. Pengguna mendefinisikan sendiri <b>bidang perkembangan</b> yang ingin ditekuni, misalnya kesehatan fisik, pemrograman, bahasa asing, keuangan, atau karier. Di setiap bidang, pengguna menetapkan <b>milestone</b> berupa target terukur atau target selesai/belum. Kemajuan menuju milestone dicatat melalui <b>catatan progres</b> berkala yang memuat nilai, cerita singkat, dan skor refleksi diri.</p>
+<p>SIP menggunakan pendekatan Rich UI: navigasi sidebar, kartu statistik, grafik progres, linimasa, tabel data, dialog formulir, notifikasi, dan tema gelap/terang. PRD ini menetapkan kebutuhan produk, rancangan data, arsitektur, dan strategi pengujian untuk rilis awal SIP.</p>
+
+<h3>1.1 Tujuan Produk</h3>
+<ul>
+  <li>Memberi pengguna satu tempat untuk mendefinisikan bidang perkembangan dan milestone sesuai kebutuhannya sendiri.</li>
+  <li>Membuat kemajuan terlihat melalui persentase progres, grafik, streak, dan linimasa yang dihitung dari data tersimpan.</li>
+  <li>Mendorong kebiasaan mencatat dan merefleksikan proses, bukan hanya hasil akhir.</li>
+  <li>Menyajikan laporan periodik yang dapat diekspor untuk evaluasi diri.</li>
+  <li>Menerapkan arsitektur MVVM dan lapisan data yang terstruktur agar aplikasi mudah diuji dan dikembangkan.</li>
+</ul>
+
+<h3>1.2 Pernyataan Produk</h3>
+<p>Untuk pelajar, mahasiswa, dan profesional yang ingin bertumbuh secara terarah, SIP menyediakan aplikasi desktop yang menggabungkan penetapan target, pencatatan progres, dan analisis perkembangan dalam satu lingkungan kerja yang pribadi dan mudah digunakan.</p>
+
+<h2>2. Latar Belakang dan Permasalahan</h2>
+<ul>
+  <li>Target pengembangan diri sering hanya ditulis di catatan lepas, sehingga sulit dipantau dan mudah terlupakan.</li>
+  <li>Aplikasi pelacak kebiasaan umumnya berfokus pada satu jenis aktivitas dan tidak membiarkan pengguna mendefinisikan bidang serta ukuran keberhasilannya sendiri.</li>
+  <li>Tanpa data historis, pengguna sulit melihat seberapa jauh ia telah berkembang dan kapan motivasinya menurun.</li>
+  <li>Perkembangan bersifat pribadi. Data satu pengguna tidak boleh terlihat oleh pengguna lain, termasuk administrator.</li>
+  <li>Data perlu divalidasi dan disimpan secara konsisten agar persentase progres dan laporan dapat dipercaya.</li>
+</ul>
+
+<h2>3. Sasaran, Indikator, dan Batasan</h2>
+<table>
+  <tr><th style="width:26%">Sasaran</th><th>Indikator keberhasilan awal</th></tr>
+  <tr><td>Kustomisasi perkembangan</td><td>Pengguna dapat membuat, mengubah, menonaktifkan, dan menghapus bidang serta milestone miliknya sendiri.</td></tr>
+  <tr><td>Pencatatan progres</td><td>Pengguna dapat mencatat progres dalam kurang dari satu menit dari halaman detail milestone.</td></tr>
+  <tr><td>Visibilitas kemajuan</td><td>Persentase progres, kartu statistik, grafik, dan streak dihitung dari database, bukan angka statis.</td></tr>
+  <tr><td>Evaluasi diri</td><td>Laporan per periode dan per bidang dapat ditampilkan dan diekspor ke CSV.</td></tr>
+  <tr><td>Kualitas UI</td><td>Navigasi konsisten, teks terbaca, dan tampilan mendukung mode gelap/terang.</td></tr>
+  <tr><td>Keandalan</td><td>Kesalahan validasi atau koneksi ditangani dengan pesan yang dapat dipahami tanpa menutup aplikasi.</td></tr>
+  <tr><td>Keamanan dan privasi</td><td>Akses berbasis peran, query berparameter, password di-hash, dan setiap query data perkembangan difilter per pengguna.</td></tr>
+</table>
+<p class="note">Angka pada data demo (4 bidang, 10 milestone, streak 5 hari) hanya contoh tampilan. Seluruh statistik dihitung dari isi database pengguna yang sedang login.</p>
+
+<h2>4. Pengguna dan Hak Akses</h2>
+<table>
+  <tr><th style="width:18%">Peran</th><th style="width:34%">Kebutuhan utama</th><th>Hak akses</th></tr>
+  <tr><td>Pengguna</td><td>Merencanakan dan memantau perkembangan dirinya.</td><td>CRUD bidang, milestone, dan catatan progres miliknya sendiri; dashboard, linimasa, laporan, ekspor CSV; mengubah profil, password, dan tema.</td></tr>
+  <tr><td>Administrator</td><td>Mengelola akun pengguna aplikasi.</td><td>Semua hak Pengguna untuk datanya sendiri, ditambah halaman Pengguna: tambah akun, ubah nama/peran, aktifkan/nonaktifkan akun, dan reset password. Administrator <b>tidak</b> dapat melihat bidang, milestone, atau catatan milik pengguna lain.</td></tr>
+  <tr><td>Belum login</td><td>Masuk atau membuat akun.</td><td>Hanya halaman Login dan Daftar. Pendaftaran mandiri selalu menghasilkan peran Pengguna.</td></tr>
+</table>
+<p class="note">Otorisasi diperiksa di lapisan service (<code>Session.RequireAdmin()</code>), bukan hanya dengan menyembunyikan menu. Repository selalu menyertakan <code>UserId</code> pada query. Administrator tidak dapat menonaktifkan atau menurunkan peran akunnya sendiri agar sistem tidak kehilangan administrator aktif.</p>
+
+<h2>5. Ruang Lingkup Produk</h2>
+<h3>5.1 In Scope — Rilis Awal</h3>
+<ul>
+  <li>Login, pendaftaran akun mandiri, dan logout.</li>
+  <li>Bidang perkembangan yang didefinisikan pengguna: nama, deskripsi, warna penanda, status aktif.</li>
+  <li>Milestone bertipe <b>Numerik</b> (nilai awal → nilai target, dengan satuan) atau <b>Checklist</b> (selesai/belum), lengkap dengan prioritas, status, tanggal mulai, dan tenggat.</li>
+  <li>Catatan progres: tanggal, nilai (untuk milestone numerik), catatan, dan skor refleksi 1–5.</li>
+  <li>Perhitungan progres otomatis dan perubahan status otomatis (Berjalan/Tercapai).</li>
+  <li>Dashboard: kartu statistik, progres per bidang, grafik catatan per minggu, streak, tenggat terdekat, dan aktivitas terbaru.</li>
+  <li>Daftar milestone dengan pencarian, filter, pengurutan, dan pagination.</li>
+  <li>Detail milestone dengan grafik garis nilai dan riwayat catatan.</li>
+  <li>Linimasa catatan progres yang dikelompokkan per tanggal.</li>
+  <li>Laporan per periode dan bidang, serta ekspor CSV.</li>
+  <li>Manajemen pengguna untuk administrator.</li>
+  <li>Tema gelap/terang yang disimpan per pengguna.</li>
+  <li>Validasi form, konfirmasi penghapusan, notifikasi hasil operasi, log error, dan penanganan kesalahan.</li>
+  <li>Penyimpanan terpusat pada SQL Server, dengan pembuatan database dan data demo otomatis pada saat pertama dijalankan.</li>
+</ul>
+<h3>5.2 Out of Scope — Perlu Keputusan atau Rilis Berikutnya</h3>
+<ul>
+  <li>Pengingat/notifikasi terjadwal di luar aplikasi (email, push notification).</li>
+  <li>Berbagi milestone, mentor/coach yang dapat melihat progres orang lain, atau fitur sosial.</li>
+  <li>Sinkronisasi cloud, aplikasi mobile, atau versi web.</li>
+  <li>Kebiasaan berulang (habit) dengan jadwal harian/mingguan yang dihitung otomatis.</li>
+  <li>Lampiran file atau foto pada catatan progres.</li>
+  <li>Ekspor PDF/Excel dan pemulihan password melalui email.</li>
+  <li>Sub-milestone bertingkat dan ketergantungan antar-milestone.</li>
+</ul>
+
+<h2>6. Struktur Navigasi dan Halaman</h2>
+<table>
+  <tr><th style="width:17%">Halaman</th><th style="width:47%">Elemen UI utama</th><th>Tujuan</th></tr>
+  <tr><td>Login / Daftar</td><td>Panel branding, username, password, tombol Masuk; mode Daftar dengan nama lengkap dan konfirmasi password; indikator status koneksi database.</td><td>Memverifikasi identitas atau membuat akun Pengguna baru.</td></tr>
+  <tr><td>Dashboard</td><td>4 kartu statistik, progres per bidang, grafik catatan 8 minggu, tenggat terdekat, aktivitas terbaru, empty state.</td><td>Ringkasan kondisi perkembangan saat ini.</td></tr>
+  <tr><td>Bidang</td><td>Grid kartu bidang (warna, jumlah milestone, rata-rata progres, status), Tambah/Edit/Hapus, Lihat milestone.</td><td>Mendefinisikan area perkembangan.</td></tr>
+  <tr><td>Milestone</td><td>Pencarian, filter bidang/status, urutan, DataGrid dengan bar progres dan badge status, aksi per baris, pagination.</td><td>Mengelola semua milestone.</td></tr>
+  <tr><td>Detail Milestone</td><td>Ringkasan target, persentase, sisa waktu, grafik garis nilai vs target, riwayat catatan, Catat Progres, Tandai tercapai, Edit.</td><td>Memantau dan mencatat satu milestone.</td></tr>
+  <tr><td>Dialog formulir</td><td>Bidang (nama, deskripsi, palet warna), Milestone (bidang, judul, tipe, nilai, satuan, prioritas, status, tanggal), Catatan Progres (tanggal, nilai, catatan, refleksi), Pengguna, Reset Password.</td><td>Membuat atau memperbarui data dengan validasi.</td></tr>
+  <tr><td>Linimasa</td><td>Filter periode (7/30/90/365 hari, semua) dan bidang; catatan dikelompokkan per tanggal.</td><td>Melihat perjalanan perkembangan secara kronologis.</td></tr>
+  <tr><td>Laporan</td><td>Rentang tanggal, preset periode, filter bidang, ringkasan angka, tabel per bidang, daftar milestone tercapai, Ekspor CSV.</td><td>Evaluasi perkembangan per periode.</td></tr>
+  <tr><td>Pengguna <i>(Administrator)</i></td><td>DataGrid akun, Tambah, Edit, Reset password.</td><td>Mengelola akun aplikasi.</td></tr>
+  <tr><td>Pengaturan</td><td>Profil (nama), ubah password, pilihan tema, informasi aplikasi dan database.</td><td>Mengatur preferensi pengguna.</td></tr>
+</table>
+
+<h2>7. Kebutuhan Fungsional</h2>
+<table>
+  <tr><th style="width:8%">ID</th><th style="width:19%">Fitur</th><th>Persyaratan</th><th style="width:10%">Prioritas</th></tr>
+  <tr><td class="id">FR-01</td><td>Autentikasi</td><td>Sistem menerima kredensial valid, menolak kredensial salah dengan pesan generik, dan menolak akun nonaktif.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-02</td><td>Pendaftaran</td><td>Pengguna baru dapat membuat akun dengan username unik (3–50 karakter: huruf, angka, titik, garis bawah) dan password minimal 6 karakter. Peran akun baru selalu Pengguna.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-03</td><td>Logout</td><td>Pengguna dapat keluar setelah konfirmasi; sesi dibersihkan dan aplikasi kembali ke Login.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-04</td><td>Hak akses dan privasi</td><td>Menu dan aksi dibatasi berdasarkan peran. Semua data perkembangan hanya dapat dibaca dan diubah oleh pemiliknya.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-05</td><td>Bidang perkembangan</td><td>Pengguna dapat menambah, mengubah, menonaktifkan, dan menghapus bidang. Nama bidang unik per pengguna. Penghapusan meminta konfirmasi dan ikut menghapus milestone serta catatannya.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-06</td><td>Milestone</td><td>Pengguna dapat menambah, mengubah, dan menghapus milestone pada bidang aktif. Tipe Numerik wajib memiliki nilai awal dan target yang berbeda. Tenggat tidak boleh sebelum tanggal mulai.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-07</td><td>Catatan progres</td><td>Pengguna dapat menambah, mengubah, dan menghapus catatan. Catatan wajib diisi; tanggal tidak boleh di masa depan atau sebelum tanggal mulai milestone; milestone numerik wajib menyertakan nilai.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-08</td><td>Perhitungan progres</td><td>Progres numerik = (nilai terakhir − nilai awal) ÷ (target − nilai awal), dibatasi 0–100%, dan berlaku juga untuk target menurun. Checklist bernilai 0% atau 100%.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-09</td><td>Status otomatis</td><td>Catatan pertama mengubah status Direncanakan menjadi Berjalan. Nilai yang mencapai target mengubah status menjadi Tercapai dan mengisi tanggal tercapai, dalam transaksi yang sama.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-10</td><td>Tandai tercapai</td><td>Pengguna dapat menandai milestone (terutama Checklist) sebagai tercapai secara manual.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-11</td><td>Dashboard statistik</td><td>Sistem menghitung bidang aktif, milestone berjalan, milestone tercapai, dan streak hari mencatat dari database.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-12</td><td>Grafik</td><td>Sistem menampilkan rata-rata progres per bidang, jumlah catatan per minggu (8 minggu), dan grafik garis nilai milestone terhadap target.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-13</td><td>Tenggat terdekat</td><td>Dashboard menampilkan milestone aktif yang jatuh tempo dalam 30 hari atau sudah terlambat.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-14</td><td>Aktivitas terbaru</td><td>Sistem mencatat penambahan, perubahan, penghapusan, dan pencapaian, lalu menampilkannya di dashboard.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-15</td><td>Pencarian</td><td>Pengguna dapat mencari milestone berdasarkan judul atau deskripsi tanpa membedakan huruf besar/kecil.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-16</td><td>Filter, urut, halaman</td><td>Daftar milestone dapat difilter per bidang/status, diurutkan (terbaru, tenggat, progres, judul, prioritas), dan dibagi per halaman.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-17</td><td>Linimasa</td><td>Sistem menampilkan catatan progres secara kronologis dengan filter periode dan bidang.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-18</td><td>Laporan dan ekspor</td><td>Sistem menampilkan ringkasan periode (catatan, hari aktif, milestone dibuat/tercapai, rata-rata refleksi), tabel per bidang, dan ekspor CSV.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-19</td><td>Manajemen pengguna</td><td>Administrator dapat menambah akun, mengubah nama/peran, mengaktifkan/menonaktifkan akun, dan mereset password.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-20</td><td>Pengaturan akun</td><td>Pengguna dapat mengubah nama lengkap dan password (dengan password lama).</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-21</td><td>Tema UI</td><td>Pengguna dapat mengganti mode gelap/terang. Preferensi disimpan per akun dan diterapkan saat login.</td><td class="should">Should</td></tr>
+  <tr><td class="id">FR-22</td><td>Notifikasi</td><td>Sistem menampilkan toast berhasil/gagal setelah aksi penting dan pesan validasi di dalam dialog.</td><td class="must">Must</td></tr>
+  <tr><td class="id">FR-23</td><td>Penanganan error</td><td>Error database ditangani tanpa menutup aplikasi, diterjemahkan menjadi pesan yang dapat dipahami, dan detail teknisnya dicatat ke file log.</td><td class="must">Must</td></tr>
+</table>
+
+<h2>8. User Stories dan Kriteria Penerimaan</h2>
+<div class="story">
+  <h3>US-01 — Mendefinisikan bidang perkembangan</h3>
+  <p>Sebagai pengguna, saya ingin membuat bidang perkembangan sendiri agar target saya tersusun sesuai area hidup yang saya pilih.</p>
+  <ul>
+    <li>Nama wajib, maksimal 60 karakter, dan unik di antara bidang milik saya.</li>
+    <li>Warna dipilih dari palet; bidang baru otomatis memakai warna yang belum terpakai.</li>
+    <li>Bidang nonaktif tetap tersimpan, tetapi tidak tersedia untuk milestone baru.</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-02 — Menetapkan milestone</h3>
+  <p>Sebagai pengguna, saya ingin menetapkan milestone terukur atau checklist agar kemajuan saya punya tujuan yang jelas.</p>
+  <ul>
+    <li>Milestone numerik ditolak jika nilai awal atau target kosong, atau keduanya sama.</li>
+    <li>Tenggat sebelum tanggal mulai ditolak dengan pesan yang jelas.</li>
+    <li>Milestone baru muncul di daftar dan memengaruhi statistik dashboard.</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-03 — Mencatat progres</h3>
+  <p>Sebagai pengguna, saya ingin mencatat kemajuan dan refleksi agar perjalanan saya terdokumentasi.</p>
+  <ul>
+    <li>Catatan kosong, tanggal di masa depan, atau nilai kosong pada milestone numerik ditolak.</li>
+    <li>Persentase, grafik, dan riwayat diperbarui setelah catatan disimpan.</li>
+    <li>Jika nilai mencapai target, status menjadi Tercapai dan muncul notifikasi selamat.</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-04 — Melihat dashboard</h3>
+  <p>Sebagai pengguna, saya ingin melihat ringkasan perkembangan agar memahami kondisi saya dengan cepat.</p>
+  <ul>
+    <li>Kartu dan grafik menampilkan hasil query database milik saya.</li>
+    <li>Streak menghitung hari berturut-turut yang memiliki catatan, sampai hari ini atau kemarin.</li>
+    <li>Jika data kosong, sistem menampilkan nilai nol dan empty state yang mengarahkan ke langkah berikutnya.</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-05 — Mencari dan menyaring milestone</h3>
+  <p>Sebagai pengguna, saya ingin mencari dan menyaring milestone agar target tertentu cepat ditemukan.</p>
+  <ul>
+    <li>Pencarian tidak membedakan huruf besar/kecil, dan karakter <code>%</code>/<code>_</code> diperlakukan sebagai teks biasa.</li>
+    <li>Hasil berubah sesuai kata kunci, filter, dan urutan.</li>
+    <li>Jika tidak ada hasil, sistem menampilkan pesan yang informatif.</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-06 — Mengevaluasi periode</h3>
+  <p>Sebagai pengguna, saya ingin melihat laporan per periode agar dapat mengevaluasi konsistensi saya.</p>
+  <ul>
+    <li>Tanggal akhir sebelum tanggal awal ditolak.</li>
+    <li>Ringkasan dan tabel per bidang sesuai filter yang dipilih.</li>
+    <li>Ekspor CSV dapat dibuka di Excel dengan karakter Indonesia yang benar (UTF-8 BOM, pemisah titik koma).</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-07 — Mengelola akun (Administrator)</h3>
+  <p>Sebagai administrator, saya ingin mengelola akun agar hanya orang yang berwenang dapat memakai aplikasi.</p>
+  <ul>
+    <li>Username duplikat ditolak.</li>
+    <li>Akun nonaktif tidak dapat login.</li>
+    <li>Administrator tidak dapat menonaktifkan atau menurunkan peran akunnya sendiri.</li>
+    <li>Akun Pengguna tidak dapat membuka halaman atau memanggil aksi manajemen pengguna.</li>
+  </ul>
+</div>
+<div class="story">
+  <h3>US-08 — Mengganti tema</h3>
+  <p>Sebagai pengguna, saya ingin memilih tema tampilan yang nyaman.</p>
+  <ul>
+    <li>Tema diterapkan pada jendela utama, halaman, dan dialog.</li>
+    <li>Kontras teks dan kontrol tetap terbaca pada kedua tema.</li>
+    <li>Pilihan tema tersimpan dan diterapkan kembali saat login berikutnya.</li>
+  </ul>
+</div>
+
+<h2>9. Kebutuhan UI/UX dan Design System</h2>
+<table>
+  <tr><th style="width:18%">Aspek</th><th>Ketentuan desain</th></tr>
+  <tr><td>Gaya visual</td><td>Desktop modern, bersih, dan memotivasi. Gaya Fluent bawaan WPF (.NET 9+) dipadukan dengan design token aplikasi.</td></tr>
+  <tr><td>Warna</td><td>Sidebar navy, biru untuk aksi utama, dan warna semantik untuk sukses/peringatan/bahaya. Setiap bidang memiliki warna penanda yang konsisten di kartu, bar, dan badge.</td></tr>
+  <tr><td>Layout</td><td>Sidebar tetap, header halaman (judul, subjudul, tanggal), area konten yang dapat digulir, kartu, tabel, grafik, dan toast.</td></tr>
+  <tr><td>Tipografi</td><td>Segoe UI dengan hierarki judul, label, isi, dan helper text; ikon Segoe Fluent Icons.</td></tr>
+  <tr><td>Komponen</td><td>Tombol primary/secondary/danger/ghost/ikon, input, dropdown, DatePicker, DataGrid, dialog, badge, bar progres, toast, toggle tema.</td></tr>
+  <tr><td>Status UI</td><td>Loading bar, toast sukses/gagal, kotak error di dialog, empty state, dan pesan akses ditolak.</td></tr>
+  <tr><td>Konsistensi</td><td>Warna, radius, padding, dan gaya didefinisikan sebagai resource bersama (<code>Themes/Light.xaml</code>, <code>Dark.xaml</code>, <code>Styles.xaml</code>).</td></tr>
+  <tr><td>Aksesibilitas</td><td>Label kontrol jelas, AutomationProperties pada tombol ikon, fokus keyboard terlihat, dan status ditampilkan sebagai teks badge, bukan hanya warna.</td></tr>
+  <tr><td>Lokalisasi</td><td>Bahasa Indonesia untuk seluruh teks. Tanggal dan angka memakai budaya id-ID, dan input desimal menerima koma maupun titik.</td></tr>
+  <tr><td>Responsivitas</td><td>Ukuran minimum jendela ditetapkan; grid kartu dan tabel menyesuaikan lebar tanpa saling menutupi.</td></tr>
+</table>
+
+<h2>10. Kebutuhan Nonfungsional</h2>
+<table>
+  <tr><th style="width:9%">ID</th><th style="width:17%">Kategori</th><th>Persyaratan</th></tr>
+  <tr><td class="id">NFR-01</td><td>Performa</td><td>Navigasi antarhalaman dan interaksi UI terasa responsif pada perangkat laboratorium standar.</td></tr>
+  <tr><td class="id">NFR-02</td><td>Performa data</td><td>Seluruh operasi database menggunakan async/await sehingga UI tidak membeku. Agregasi dashboard dilakukan di SQL Server.</td></tr>
+  <tr><td class="id">NFR-03</td><td>Keamanan</td><td>Query berparameter, password di-hash dengan PBKDF2-SHA256 (100.000 iterasi, salt acak), perbandingan waktu-konstan, dan pesan login generik.</td></tr>
+  <tr><td class="id">NFR-04</td><td>Privasi</td><td>Setiap query data perkembangan difilter dengan UserId pemilik. Update/delete melalui join kepemilikan.</td></tr>
+  <tr><td class="id">NFR-05</td><td>Keandalan</td><td>Kegagalan koneksi ditampilkan di halaman Login dengan tombol coba lagi; exception tak terduga ditangkap secara global.</td></tr>
+  <tr><td class="id">NFR-06</td><td>Pemeliharaan</td><td>Lapisan View, ViewModel, Model, Repository, dan Service dipisahkan; code-behind hanya untuk urusan tampilan.</td></tr>
+  <tr><td class="id">NFR-07</td><td>Integritas data</td><td>Primary key, foreign key dengan cascade, unique dan check constraint, serta transaksi untuk setiap perubahan beserta log aktivitasnya.</td></tr>
+  <tr><td class="id">NFR-08</td><td>Kompatibilitas</td><td>Windows 10/11, .NET 10 LTS, SQL Server 2019+ atau LocalDB.</td></tr>
+  <tr><td class="id">NFR-09</td><td>Logging</td><td>Error teknis dicatat ke <code>%LOCALAPPDATA%\SIP\logs</code> tanpa password atau connection string.</td></tr>
+</table>
+
+<h2>11. Rancangan Data</h2>
+<table>
+  <tr><th style="width:17%">Entitas</th><th style="width:45%">Atribut inti</th><th>Catatan</th></tr>
+  <tr><td>Users</td><td>UserId, Username, PasswordHash, NamaLengkap, Role, Tema, IsActive, CreatedAt</td><td>Username unik; Role ∈ {Administrator, Pengguna}; Tema ∈ {Terang, Gelap}. Password tidak disimpan sebagai teks biasa.</td></tr>
+  <tr><td>BidangPerkembangan</td><td>BidangId, UserId, Nama, Deskripsi, Warna, IsActive, CreatedAt</td><td>Unik (UserId, Nama); Warna berformat <code>#RRGGBB</code>.</td></tr>
+  <tr><td>Milestone</td><td>MilestoneId, BidangId, Judul, Deskripsi, Tipe, NilaiAwal, NilaiTarget, Satuan, Prioritas, Status, TanggalMulai, TenggatWaktu, TanggalTercapai, CreatedAt</td><td>Tipe ∈ {Numerik, Checklist}; Status ∈ {Direncanakan, Berjalan, Tercapai, Dibatalkan}; Prioritas ∈ {Rendah, Sedang, Tinggi}; check constraint untuk nilai numerik dan tenggat.</td></tr>
+  <tr><td>CatatanProgres</td><td>ProgresId, MilestoneId, Tanggal, Nilai, Catatan, Refleksi, CreatedAt</td><td>Nilai wajib untuk milestone numerik (divalidasi di service); Refleksi 1–5; indeks (MilestoneId, Tanggal).</td></tr>
+  <tr><td>Aktivitas</td><td>AktivitasId, UserId, JenisAksi, Entitas, EntitasId, Keterangan, Waktu</td><td>Ringkasan operasional; tidak menyimpan password atau rahasia. Indeks (UserId, Waktu DESC).</td></tr>
+</table>
+<h3>11.1 Relasi utama</h3>
+<pre>Users              1 ───── * BidangPerkembangan   (ON DELETE CASCADE)
+BidangPerkembangan 1 ───── * Milestone            (ON DELETE CASCADE)
+Milestone          1 ───── * CatatanProgres       (ON DELETE CASCADE)
+Users              1 ───── * Aktivitas            (ON DELETE CASCADE)</pre>
+<h3>11.2 Siklus status milestone</h3>
+<pre>Direncanakan ──(catatan pertama)──▶ Berjalan ──(nilai ≥ target / tandai tercapai)──▶ Tercapai
+      └──────────────(diubah pengguna)──────────────▶ Dibatalkan</pre>
+<p class="note">Skrip lengkap ada di <code>SIP/Database/SIP_DB.sql</code>. Skrip bersifat idempoten dan dijalankan otomatis oleh aplikasi saat pertama kali terhubung.</p>
+
+<h2>12. Arsitektur Teknis</h2>
+<table>
+  <tr><th style="width:14%">Lapisan</th><th style="width:38%">Tanggung jawab</th><th>Contoh</th></tr>
+  <tr><td>View</td><td>Presentasi XAML, DataTemplate, dan binding.</td><td>MainWindow, LoginWindow, DashboardView, MilestoneDetailView, Dialogs/*</td></tr>
+  <tr><td>ViewModel</td><td>State UI, ICommand, filter/paging, dan pemanggilan service.</td><td>MainViewModel, MilestoneViewModel, ProgresEditorViewModel</td></tr>
+  <tr><td>Model</td><td>Entitas domain dan properti turunan untuk tampilan.</td><td>Milestone.cs, BidangPerkembangan.cs, CatatanProgres.cs</td></tr>
+  <tr><td>Service</td><td>Validasi, otorisasi, transaksi, aturan status, dan agregasi.</td><td>AuthService, MilestoneService, ProgresService, DashboardService</td></tr>
+  <tr><td>Repository</td><td>Query SQL berparameter dan pemetaan hasil ke model.</td><td>MilestoneRepository, ProgresRepository, UserRepository</td></tr>
+  <tr><td>Data</td><td>Koneksi, helper ADO.NET, transaksi, inisialisasi skema, dan data demo.</td><td>Db.cs, DatabaseInitializer.cs, DemoSeeder.cs</td></tr>
+  <tr><td>Database</td><td>Persistensi, constraint, dan indeks.</td><td>SQL Server <code>SIP_DB</code></td></tr>
+</table>
+<p>Teknologi: WPF dengan C# dan XAML, .NET 10 LTS, SQL Server/LocalDB, Microsoft.Data.SqlClient (ADO.NET), MVVM dengan <code>INotifyPropertyChanged</code>, <code>ICommand</code>, dan <code>ObservableCollection</code>. Grafik digambar langsung dengan elemen WPF (Grid, Border, Polyline) sehingga tidak bergantung pada library chart pihak ketiga.</p>
+
+<h2>13. Alur Pengguna Utama</h2>
+<ol>
+  <li>Pengguna membuka SIP; aplikasi memeriksa koneksi dan menyiapkan database bila belum ada.</li>
+  <li>Pengguna login, atau mendaftar lalu login.</li>
+  <li>Dashboard menampilkan statistik dari database dan menerapkan tema milik pengguna.</li>
+  <li>Pengguna membuat bidang perkembangan, lalu menambahkan milestone di bidang tersebut.</li>
+  <li>Pengguna membuka detail milestone dan memilih Catat Progres.</li>
+  <li>Sistem memvalidasi input, menyimpan catatan dan log aktivitas dalam satu transaksi, lalu memperbarui status bila perlu.</li>
+  <li>Sistem menampilkan notifikasi dan memperbarui grafik, persentase, dan riwayat.</li>
+  <li>Secara berkala, pengguna meninjau Linimasa dan Laporan, lalu mengekspor CSV bila diperlukan.</li>
+  <li>Pengguna logout; sesi dibersihkan dan halaman terlindungi tidak dapat diakses.</li>
+</ol>
+
+<h2>14. Rencana Implementasi Bertahap</h2>
+<table>
+  <tr><th style="width:22%">Fase</th><th>Aktivitas</th><th style="width:28%">Deliverable</th></tr>
+  <tr><td>Fase 1 — Fondasi</td><td>Project WPF .NET 10, struktur folder MVVM, design token, tema, shell dan navigasi.</td><td>Shell aplikasi dan navigasi dasar.</td></tr>
+  <tr><td>Fase 2 — Database</td><td>Skema SIP_DB, constraint, indeks, inisialisasi otomatis, data demo.</td><td>Database dan koneksi teruji.</td></tr>
+  <tr><td>Fase 3 — Bidang &amp; milestone</td><td>Model, repository, service, dan CRUD dengan validasi; pencarian, filter, urut, pagination.</td><td>Modul inti berfungsi.</td></tr>
+  <tr><td>Fase 4 — Progres</td><td>Catatan progres, perhitungan persentase, status otomatis, detail milestone, dan grafik garis.</td><td>Pelacakan progres berfungsi.</td></tr>
+  <tr><td>Fase 5 — Analitik</td><td>Dashboard, streak, linimasa, laporan, ekspor CSV.</td><td>Ringkasan dan laporan dinamis.</td></tr>
+  <tr><td>Fase 6 — UX &amp; keamanan</td><td>Login/daftar, peran, manajemen pengguna, tema per akun, notifikasi, logging error.</td><td>UI lengkap dan aman.</td></tr>
+  <tr><td>Fase 7 — QA &amp; rilis</td><td>Pengujian, perbaikan, README, PRD, dan paket build.</td><td>Build kandidat rilis dan panduan.</td></tr>
+</table>
+
+<h2>15. Strategi Pengujian</h2>
+<table>
+  <tr><th style="width:15%">Area</th><th style="width:40%">Skenario minimum</th><th>Hasil yang diharapkan</th></tr>
+  <tr><td>Login</td><td>Kredensial benar, password salah, username tidak ada, akun nonaktif.</td><td>Akses sesuai aturan; pesan aman dan tidak membocorkan keberadaan username.</td></tr>
+  <tr><td>Bidang</td><td>Tambah, ubah, nonaktifkan, hapus; nama duplikat.</td><td>Perubahan tersimpan; duplikat ditolak; hapus meminta konfirmasi.</td></tr>
+  <tr><td>Milestone</td><td>Numerik tanpa target, target = nilai awal, tenggat sebelum mulai, target menurun.</td><td>Input tidak valid ditolak; progres target menurun dihitung benar.</td></tr>
+  <tr><td>Progres</td><td>Catatan kosong, tanggal masa depan, nilai mencapai target, edit/hapus catatan.</td><td>Validasi berjalan; status menjadi Tercapai otomatis; grafik diperbarui.</td></tr>
+  <tr><td>Pencarian</td><td>Kata kunci ada/tidak ada, huruf besar/kecil, karakter <code>%</code> dan <code>_</code>.</td><td>Hasil benar dan empty state terlihat.</td></tr>
+  <tr><td>Dashboard</td><td>Akun dengan data demo dan akun kosong.</td><td>Statistik sesuai query; empty state tampil untuk akun kosong.</td></tr>
+  <tr><td>Laporan</td><td>Preset periode, rentang terbalik, filter bidang, ekspor CSV.</td><td>Angka sesuai data; CSV terbaca di Excel.</td></tr>
+  <tr><td>Koneksi</td><td>Server tidak tersedia saat aplikasi dibuka.</td><td>Pesan jelas dan tombol coba lagi; aplikasi tidak crash.</td></tr>
+  <tr><td>Hak akses</td><td>Pengguna biasa memanggil aksi admin; akses data milik pengguna lain.</td><td>Aksi ditolak di service/repository, bukan hanya disembunyikan.</td></tr>
+  <tr><td>Tema</td><td>Pindah gelap/terang, logout, login kembali.</td><td>Komponen dan dialog konsisten; preferensi dipulihkan.</td></tr>
+  <tr><td>Usability</td><td>Navigasi keyboard (Enter, Delete, Esc), ukuran minimum window.</td><td>Tugas utama dapat diselesaikan.</td></tr>
+</table>
+
+<h2>16. Risiko dan Mitigasi</h2>
+<table>
+  <tr><th style="width:26%">Risiko</th><th style="width:30%">Dampak</th><th>Mitigasi</th></tr>
+  <tr><td>Connection string salah atau SQL Server tidak terpasang</td><td>Aplikasi tidak dapat mengakses data.</td><td>Default LocalDB, konfigurasi di <code>appsettings.json</code> atau variabel lingkungan <code>SIP_CONNECTION</code>, pesan koneksi dan tombol coba lagi.</td></tr>
+  <tr><td>Query tidak berparameter</td><td>Risiko SQL injection.</td><td>Helper <code>Db</code> hanya menerima parameter terpisah; pola LIKE di-escape.</td></tr>
+  <tr><td>Kebocoran data antarpengguna</td><td>Pelanggaran privasi.</td><td>Filter UserId di setiap query; update/delete melalui join kepemilikan.</td></tr>
+  <tr><td>Progres tidak konsisten</td><td>Persentase dan status salah.</td><td>Satu rumus di <code>ProgressCalculator</code>; perubahan status dalam transaksi yang sama.</td></tr>
+  <tr><td>Logika bisnis di code-behind</td><td>Kode sulit diuji.</td><td>State dan command di ViewModel; aturan di Service.</td></tr>
+  <tr><td>Pengguna berhenti mencatat</td><td>Nilai produk menurun.</td><td>Streak, tenggat terdekat, dan grafik mingguan sebagai umpan balik.</td></tr>
+  <tr><td>Library chart tidak kompatibel</td><td>Keterlambatan implementasi.</td><td>Grafik digambar dengan elemen WPF bawaan.</td></tr>
+  <tr><td>Kehilangan akses administrator</td><td>Akun tidak dapat dikelola.</td><td>Administrator tidak dapat menonaktifkan atau menurunkan peran dirinya sendiri.</td></tr>
+</table>
+
+<h2>17. Asumsi dan Keputusan</h2>
+<h3>17.1 Keputusan yang diambil untuk rilis ini</h3>
+<ul>
+  <li>Target .NET 10 LTS (<code>net10.0-windows</code>) dan Windows 10/11.</li>
+  <li>Database default LocalDB <code>(localdb)\MSSQLLocalDB</code> dengan nama <code>SIP_DB</code>; skema dibuat otomatis oleh aplikasi.</li>
+  <li>Dua peran: Administrator dan Pengguna. Data perkembangan bersifat pribadi, termasuk terhadap administrator.</li>
+  <li>Preferensi tema disimpan per pengguna di database.</li>
+  <li>Aktivitas terbaru disimpan sebagai ringkasan operasional, bukan audit log lengkap.</li>
+  <li>Ekspor laporan rilis awal menggunakan CSV.</li>
+  <li>Akun demo (<code>admin</code>/<code>admin123</code>, <code>demo</code>/<code>demo123</code>) dibuat otomatis hanya bila tabel Users kosong.</li>
+</ul>
+<h3>17.2 Keputusan yang masih dibutuhkan</h3>
+<ul>
+  <li>Apakah akun demo dinonaktifkan atau dihapus untuk instalasi non-demo.</li>
+  <li>Apakah pendaftaran mandiri tetap dibuka atau hanya administrator yang membuat akun.</li>
+  <li>Kebijakan password lanjutan (panjang, kompleksitas, penguncian setelah gagal login).</li>
+  <li>Kebutuhan backup, retensi, dan pemulihan data.</li>
+  <li>Apakah fitur habit berulang, pengingat, atau ekspor PDF masuk rilis berikutnya.</li>
+</ul>
+
+<h2>18. Definisi Selesai (Definition of Done)</h2>
+<ul>
+  <li>Semua persyaratan berprioritas Must telah diimplementasikan.</li>
+  <li>CRUD bidang, milestone, catatan progres, dan pencarian lulus skenario uji.</li>
+  <li>Statistik, grafik, dan laporan bersumber dari database.</li>
+  <li>Validasi, pesan error, dan empty state tersedia.</li>
+  <li>Query menggunakan parameter dan password tidak disimpan sebagai teks biasa.</li>
+  <li>Akses fitur mengikuti peran, dan data perkembangan hanya dapat diakses pemiliknya.</li>
+  <li>UI konsisten dengan design system dan mendukung tema gelap/terang.</li>
+  <li>Kode, skrip database, cara instalasi, dan hasil pengujian didokumentasikan di README.</li>
+</ul>
+
+<h2>Lampiran A — Checklist Persetujuan PRD</h2>
+<table class="sign">
+  <tr><th>Peran</th><th>Nama</th><th>Tanggal</th><th>Status</th></tr>
+  <tr><td>Pemilik Produk</td><td>________________</td><td>________________</td><td>Belum disetujui</td></tr>
+  <tr><td>Dosen/Lead Developer</td><td>________________</td><td>________________</td><td>Belum disetujui</td></tr>
+  <tr><td>Perwakilan Pengguna</td><td>________________</td><td>________________</td><td>Belum disetujui</td></tr>
+</table>
+<p class="note">Dokumen ini disusun mengikuti struktur PRD SISMA. Persyaratan pada bagian 17.2 perlu dikonfirmasi bersama pemilik produk sebelum rilis final.</p>
+
+</body>
+</html>

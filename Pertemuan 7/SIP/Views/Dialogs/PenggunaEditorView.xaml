@@ -1,0 +1,27 @@
+<UserControl x:Class="SIP.Views.Dialogs.PenggunaEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:h="clr-namespace:SIP.Helpers">
+    <StackPanel>
+        <TextBlock Text="Username *" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsBaru}" MaxLength="50"
+                 Margin="0,0,0,14" AutomationProperties.Name="Username" />
+
+        <TextBlock Text="Nama lengkap *" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding NamaLengkap, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" Margin="0,0,0,14" AutomationProperties.Name="Nama lengkap" />
+
+        <TextBlock Text="Peran" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding RoleOptions}" SelectedItem="{Binding Role}" Margin="0,0,0,14" AutomationProperties.Name="Peran" />
+
+        <StackPanel Visibility="{Binding IsBaru, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="Password awal *" Style="{StaticResource FieldLabel}" />
+            <PasswordBox h:PasswordHelper.BindPassword="True" h:PasswordHelper.BoundPassword="{Binding Password}" Margin="0,0,0,14"
+                         AutomationProperties.Name="Password awal" />
+            <TextBlock Text="Konfirmasi password *" Style="{StaticResource FieldLabel}" />
+            <PasswordBox h:PasswordHelper.BindPassword="True" h:PasswordHelper.BoundPassword="{Binding Konfirmasi}" Margin="0,0,0,14"
+                         AutomationProperties.Name="Konfirmasi password" />
+        </StackPanel>
+
+        <CheckBox Content="Akun aktif (akun nonaktif tidak dapat login)" IsChecked="{Binding IsActive}" />
+    </StackPanel>
+</UserControl>
