@@ -1,0 +1,68 @@
+<h1>Pertemuan 14 PBKK C: Membuat Landing Page Aplikasi TIKETIN dengan CodeIgniter 4</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 14 — Landing Page TIKETIN (Online Ticket Booking &amp; Management System)<br />
+<strong>Teknologi:</strong> CodeIgniter 4, PHP 8.2+, Bootstrap 5, HTML5, CSS3, dan JavaScript</p>
+
+<p>Pada pertemuan ini saya membangun halaman utama (<em>landing page</em>) untuk aplikasi <strong>TIKETIN</strong>, sebuah platform pemesanan dan pengelolaan tiket acara secara online berbasis web yang mengacu pada dokumen PRD (<em>Product Requirements Document</em>). Landing page ini sudah disusun langsung menggunakan kerangka kerja <strong>CodeIgniter 4</strong> agar siap dilanjutkan menjadi aplikasi penuh pada tahap berikutnya.</p>
+
+<h2>1. Tampilan Landing Page</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Landing Page TIKETIN" src="Pratinjau-Landing-Page.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau tampilan penuh Landing Page TIKETIN. (Saat mengunggah ke Blogger, ganti atau sisipkan ulang file <code>Pratinjau-Landing-Page.png</code> melalui fitur Sisipkan Gambar Blogger agar gambar tersimpan di server Blogger.)</em></p>
+</div>
+
+<h2>2. Gambaran Umum TIKETIN</h2>
+<p>TIKETIN dirancang untuk mempermudah masyarakat menemukan acara, memeriksa ketersediaan kuota tiket secara transparan, melakukan pemesanan, serta menerima <em>e-ticket</em> berbasis QR Code. Di sisi lain, platform ini juga menyiapkan ekosistem pengelolaan bagi penyelenggara acara (<em>Event Organizer</em>), admin, dan petugas validasi tiket (<em>Ticket Officer</em>).</p>
+<p>Untuk tugas minggu ke-14, fokus utama adalah menghadirkan antarmuka landing page yang modern, responsif, dan interaktif sesuai kebutuhan pengguna sebelum seluruh modul backend dan database diintegrasikan pada minggu selanjutnya.</p>
+
+<h2>3. Bagian Utama pada Landing Page</h2>
+<ul>
+  <li><strong>Navbar &amp; Hero Section:</strong> Menampilkan navigasi cepat, tombol <em>Masuk</em> dan <em>Daftar Gratis</em>, kolom pencarian acara (berdasarkan kata kunci, kategori, dan kota), serta kartu pratinjau <em>e-ticket</em> lengkap dengan ilustrasi QR Code.</li>
+  <li><strong>Ringkasan Keunggulan (KPI Strip):</strong> Menyoroti target utama sistem seperti akurasi stok anti-overselling, penerbitan e-ticket cepat, validasi QR check-in yang singkat, dan ketersediaan layanan.</li>
+  <li><strong>Kategori Acara Pilihan:</strong> Menampilkan lima kategori utama sesuai PRD, yaitu <em>Seminar &amp; Workshop</em>, <em>Konser &amp; Pertunjukan</em>, <em>Kegiatan Pendidikan</em>, <em>Festival &amp; Pameran</em>, serta <em>Kegiatan Komunitas</em>.</li>
+  <li><strong>Event Populer &amp; Katalog Event Terbaru:</strong> Menyajikan daftar acara dalam bentuk kartu yang dilengkapi tanggal, lokasi, indikator persentase kuota dan sisa tiket, harga mulai, serta filter kategori dan pengurutan secara langsung.</li>
+  <li><strong>Alur Pemesanan 4 Langkah &amp; Metode Pembayaran:</strong> Menjelaskan proses mulai dari memilih tiket, reservasi &amp; pembayaran (QRIS, Virtual Account, E-Wallet, Transfer Bank), penerbitan e-ticket, hingga check-in di lokasi.</li>
+  <li><strong>Bagian Untuk Penyelenggara (Management Portal):</strong> Memperkenalkan fitur untuk Event Organizer dan Ticket Officer, dilengkapi pratinjau ringkas dashboard penjualan.</li>
+  <li><strong>FAQ &amp; Modal Simulasi Pemesanan:</strong> Menjawab pertanyaan umum pengguna serta menyediakan pratinjau detail acara beserta perhitungan total biaya tiket secara otomatis saat tombol pesan ditekan.</li>
+</ul>
+
+<h2>4. Desain Antarmuka dan Teknologi</h2>
+<p>Tampilan landing page dibangun menggunakan <strong>Bootstrap 5</strong>, <strong>Bootstrap Icons</strong>, dan CSS kustom yang mengikuti panduan sistem desain pada PRD:</p>
+<ul>
+  <li><strong>Palet Warna:</strong> Biru navy (<code>#123B72</code>) sebagai warna utama, biru terang (<code>#2563EB</code>) sebagai warna sekunder, kuning amber (<code>#F59E0B</code>) untuk tombol aksi dan penanda penting, serta latar terang (<code>#F1F5F9</code>).</li>
+  <li><strong>Tipografi:</strong> Kombinasi font <strong>Poppins</strong> untuk judul dan <strong>Inter</strong> untuk teks isi agar nyaman dibaca di desktop maupun perangkat mobile.</li>
+  <li><strong>Interaktivitas:</strong> JavaScript menangani pencarian dan filter katalog acara secara <em>real-time</em> tanpa memuat ulang halaman, serta menampilkan modal simulasi pemilihan kategori tiket dan total pembayaran.</li>
+</ul>
+
+<h2>5. Struktur Proyek CodeIgniter 4</h2>
+<p>Landing page ini menerapkan pola MVC milik CodeIgniter 4 dan memisahkan data katalog ke dalam lapisan <em>Service</em> sehingga nantinya mudah dihubungkan dengan database MySQL:</p>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>Pertemuan 14/
+  Pratinjau-Landing-Page.png
+  Penjelasan-Blogger.html
+  tiketin/
+    app/
+      Config/Routes.php
+      Controllers/HomeController.php
+      Services/LandingDataService.php
+      Views/
+        layouts/main.php
+        partials/navbar.php
+        partials/footer.php
+        partials/event_card.php
+        home/index.php
+    public/
+      assets/css/tiketin.css
+      assets/js/tiketin.js
+    serve.bat</code></pre>
+
+<h2>6. Cara Menjalankan Aplikasi</h2>
+<p>Untuk menjalankan proyek secara lokal menggunakan PHP 8.2+ (dengan ekstensi <code>intl</code> aktif), buka folder proyek lalu jalankan skrip peluncur:</p>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 14\tiketin"
+.\serve.bat</code></pre>
+<p>Setelah server berjalan, buka browser dan akses <code>http://localhost:8080/</code>.</p>
+
+<h2>7. Kesimpulan dan Tahap Selanjutnya</h2>
+<p>Pada pertemuan ini, fondasi proyek CodeIgniter 4 dan antarmuka landing page TIKETIN telah selesai dibuat sesuai konsep produk dan sistem desain yang direncanakan. Pada tahap berikutnya, proyek ini akan dilanjutkan menjadi aplikasi penuh dengan penambahan database MySQL, sistem autentikasi multi-peran (Admin, Organizer, Officer, Customer), proses booking dan pembayaran, penerbitan e-ticket PDF/QR Code, serta halaman dashboard dan laporan.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%2014">LINK CODE</a></p>
