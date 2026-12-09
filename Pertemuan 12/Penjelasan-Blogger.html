@@ -1,0 +1,33 @@
+<h1>Pertemuan 12 PBKK C: CRUD dalam CodeIgniter 4 — Product &amp; Category Management ShopEase</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 12 — CRUD Produk &amp; Kategori pada ShopEase (Admin &amp; Operator)<br />
+<strong>Teknologi:</strong> CodeIgniter 4, PHP 8.2+, MySQL (<code>db_shopease</code>), Bootstrap 5, dan Upload Multi-Gambar</p>
+
+<p>Pada pertemuan ini saya menyelesaikan modul <strong>Product Management</strong> untuk aplikasi e-commerce <strong>ShopEase</strong> menggunakan CodeIgniter 4. Fokus utama implementasi adalah operasi <strong>CRUD penuh pada Kategori dan Produk</strong> dari sisi Administrator dan Operator, lengkap dengan pengelolaan stok, pencarian, filter, pagination, dan upload galeri gambar produk.</p>
+
+<h2>1. Tampilan Modul Admin Product Management</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Admin CRUD Produk ShopEase" src="Pratinjau-Aplikasi.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau halaman manajemen produk ShopEase dengan filter kategori, indikator stok rendah/habis, serta tombol aksi CRUD.</em></p>
+</div>
+
+<h2>2. Fitur yang Diimplementasikan</h2>
+<ul>
+  <li><strong>Relasi Database MySQL:</strong> Menggunakan tabel <code>categories</code>, <code>products</code> (FK <code>ON DELETE RESTRICT</code> ke <code>categories</code>), dan <code>product_images</code> (FK <code>ON DELETE CASCADE</code> ke <code>products</code>).</li>
+  <li><strong>Model:</strong> <code>CategoryModel</code>, <code>ProductModel</code>, dan <code>ProductImageModel</code>.</li>
+  <li><strong>CRUD Kategori (<code>Admin\CategoryController</code>):</strong> Tambah, tampilkan beserta jumlah produk, ubah, dan hapus kategori. Penghapusan kategori yang masih dipakai produk ditolak secara aman dengan pesan umpan balik.</li>
+  <li><strong>CRUD Produk &amp; Upload Gambar (<code>Admin\ProductController</code>):</strong> Pencarian berdasarkan nama, filter kategori, filter stok rendah (&le; 5) &amp; stok habis (0), pagination, validasi input &amp; transaksi database, unggah multi-gambar (JPG/PNG/WEBP maksimal 2 MB) ke <code>public/uploads/products/</code>, penetapan gambar utama, serta penghapusan file fisik gambar.</li>
+  <li><strong>Dashboard Ringkasan Inventaris (<code>Admin\DashboardController</code>):</strong> Menampilkan total produk, total kategori, produk tersedia, tidak tersedia, stok rendah, dan peringatan stok menipis.</li>
+  <li><strong>Otorisasi Role:</strong> Route grup <code>/admin</code> dilindungi oleh <code>auth:admin,operator</code> sehingga pengguna dengan role <code>customer</code> tidak dapat mengakses halaman administrasi.</li>
+</ul>
+
+<h2>3. Cara Menjalankan</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 12\shopease"
+.\serve.bat</code></pre>
+<p>Login di <code>http://localhost:8085/login</code> menggunakan akun demo <code>admin@shopease.com</code> / <code>admin1234</code>, lalu kelola produk melalui <code>/admin/products</code> dan kategori melalui <code>/admin/categories</code>.</p>
+
+<h2>4. Kesimpulan</h2>
+<p>Modul CRUD Produk dan Kategori pada ShopEase telah berhasil terintegrasi dengan database relasional MySQL, proteksi role berbasis filter, validasi server-side, serta manajemen unggah gambar.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%2012">LINK CODE</a></p>
