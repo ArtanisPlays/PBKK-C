@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster SIP</title>
+<style>
+  @page { size: 297mm 420mm; margin: 0; }
+  :root {
+    --navy: #0F1E3D; --navy-2: #1B2E57; --blue: #2563EB; --blue-soft: #DBEAFE;
+    --text: #0F172A; --muted: #64748B; --line: #E2E8F0; --bg: #F1F5F9;
+    --green: #22C55E; --amber: #F59E0B; --purple: #A855F7; --red: #EF4444; --teal: #14B8A6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1123px; height: 1587px; }
+  body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; color: var(--text); background: var(--bg);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; position: relative;
+  }
+  .ico { font-family: "Segoe Fluent Icons", "Segoe MDL2 Assets"; font-style: normal; line-height: 1; }
+  h2 { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.2px; }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+  .section { padding: 0 48px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    height: 410px; padding: 38px 48px 0; color: #fff; position: relative; overflow: hidden;
+    background: radial-gradient(900px 500px at 95% 0%, #1E3A8A 0%, rgba(30,58,138,0) 60%),
+                linear-gradient(160deg, #0F1E3D 0%, #0B1630 100%);
+  }
+  .hero::after { /* motif garis progres */
+    content: ""; position: absolute; inset: 0; opacity: .07;
+    background-image: repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 56px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+  .logo { width: 54px; height: 54px; border-radius: 14px; background: var(--blue); display: grid; place-items: center; font-size: 27px; box-shadow: 0 8px 24px rgba(37,99,235,.45); }
+  .brand b { font-size: 30px; letter-spacing: .5px; display: block; line-height: 1; }
+  .brand span { font-size: 14px; color: #A5B4FC; }
+  .hero h1 { position: relative; z-index: 1; margin-top: 26px; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; width: 520px; }
+  .hero h1 em { font-style: normal; color: #60A5FA; }
+  .hero p.lead { position: relative; z-index: 1; margin-top: 14px; width: 480px; font-size: 15px; line-height: 1.5; color: #CBD5E1; }
+  .chips { position: relative; z-index: 1; display: flex; gap: 7px; margin-top: 18px; width: 530px; }
+  .chip { font-size: 12.5px; font-weight: 600; padding: 5px 11px; white-space: nowrap; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #E0E7FF; }
+  .shot-hero {
+    position: absolute; z-index: 2; right: -60px; top: 62px; width: 560px; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12);
+  }
+  .shot-hero .bar, .frame .bar { height: 22px; background: #E2E8F0; display: flex; align-items: center; gap: 6px; padding-left: 10px; }
+  .bar i { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; display: block; }
+  .shot-hero img, .frame img { display: block; width: 100%; }
+  .shot-dark {
+    position: absolute; z-index: 3; left: 588px; top: 262px; width: 230px; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .shot-dark img { display: block; width: 100%; }
+  .tag-dark { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(37,99,235,.92); padding: 3px 9px; border-radius: 99px; display: flex; gap: 5px; align-items: center; }
+
+  /* ---------- Cara kerja ---------- */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px 13px; position: relative; }
+  .step:not(:last-child)::after {
+    content: "\E76C"; font-family: "Segoe Fluent Icons"; position: absolute; right: -15px; top: 30px; z-index: 2;
+    width: 16px; text-align: center; font-size: 13px; color: var(--blue);
+  }
+  .step .n { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 1px; }
+  .step .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; margin: 6px 0 8px; }
+  .step h3 { font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+  .step p { font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+  /* ---------- Progres ---------- */
+  .duo { display: grid; grid-template-columns: 420px 1fr; gap: 22px; margin-top: 12px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .formula { background: var(--navy); color: #fff; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; text-align: center; margin: 4px 0 14px; }
+  .formula .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 6px; }
+  .formula .frac span:first-child { border-bottom: 1.5px solid #93C5FD; padding: 0 4px 2px; }
+  .formula .frac span:last-child { padding-top: 2px; }
+  .ex { margin-bottom: 12px; }
+  .ex .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .ex .top b { color: var(--navy); }
+  .ex .top span { color: var(--muted); }
+  .track { height: 9px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .track div { height: 100%; border-radius: 99px; }
+  .ex small { font-size: 11.5px; color: var(--muted); }
+  .status { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 12px; }
+  .badge { color: #fff; font-weight: 600; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; }
+  .status .arr { color: var(--muted); font-size: 11px; }
+  .frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(15,30,61,.14); }
+  .won { position: absolute; right: 14px; bottom: 12px; background: #16A34A; color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 99px; box-shadow: 0 6px 16px rgba(22,163,74,.35); display: flex; gap: 6px; align-items: center; }
+  .cap { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+  .cap .ico { color: var(--green); }
+
+  /* ---------- Fitur ---------- */
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .feat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; display: flex; gap: 10px; align-items: flex-start; }
+  .feat .ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; }
+  .feat h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 2px; }
+  .feat p { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+
+  /* ---------- Teknis ---------- */
+  .tech { margin-top: 12px; background: var(--navy); border-radius: 16px; padding: 20px 22px; color: #fff; display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; }
+  .tech h3 { font-size: 14px; color: #A5B4FC; font-weight: 600; margin-bottom: 10px; letter-spacing: .3px; }
+  .layers { display: flex; align-items: stretch; gap: 0; }
+  .layer { flex: 1; background: var(--navy-2); border: 1px solid #2B4377; border-radius: 9px; padding: 8px 6px; text-align: center; }
+  .layer b { display: block; font-size: 12.5px; }
+  .layer span { font-size: 10.5px; color: #A5B4FC; line-height: 1.3; display: block; margin-top: 2px; }
+  .layer.db { background: var(--blue); border-color: var(--blue); }
+  .layer.db span { color: #DBEAFE; }
+  .link { width: 16px; display: grid; place-items: center; color: #60A5FA; font-size: 10px; }
+  .erd { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 12px; font-size: 11.5px; }
+  .erd .t { background: #fff; color: var(--navy); font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .erd .r { color: #93C5FD; font-family: Consolas, monospace; font-size: 11px; }
+  .sec { list-style: none; display: grid; gap: 8px; }
+  .sec li { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; color: #E2E8F0; }
+  .sec li .ico { color: #4ADE80; font-size: 13px; margin-top: 2px; }
+  .sec li b { color: #fff; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
+  .stat b { font-size: 28px; font-weight: 800; color: var(--blue); letter-spacing: -1px; }
+  .stat span { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+
+  footer { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); background: #fff; }
+  footer b { color: var(--navy); }
+
+  .gap-l { height: 24px; }
+  .gap-m { height: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="brand">
+    <div class="logo"><i class="ico">&#xE9D9;</i></div>
+    <div><b>SIP</b><span>Sistem Informasi Perkembangan</span></div>
+  </div>
+  <h1>Tentukan bidangmu.<br>Tetapkan milestone.<br><em>Rekam setiap langkah.</em></h1>
+  <p class="lead">Aplikasi desktop untuk melacak perkembangan diri dari waktu ke waktu. Kamu sendiri yang menentukan bidang yang ingin dikembangkan dan target apa yang dianggap berhasil.</p>
+  <div class="chips">
+    <span class="chip">C#</span><span class="chip">WPF · XAML</span><span class="chip">.NET 10 LTS</span>
+    <span class="chip">SQL Server</span><span class="chip">ADO.NET</span><span class="chip">MVVM</span>
+  </div>
+
+  <div class="shot-hero"><div class="bar"><i></i><i></i><i></i></div><img src="img/dashboard.png" alt="Dashboard SIP"></div>
+  <div class="shot-dark"><img src="img/dashboard-gelap.png" alt="Dashboard SIP mode gelap"><div class="tag-dark"><i class="ico">&#xE708;</i> Mode gelap</div></div>
+</header>
+
+<div class="gap-l"></div>
+
+<!-- ============ CARA KERJA ============ -->
+<section class="section">
+  <h2>Empat langkah dari niat menjadi pencapaian</h2>
+  <div class="flow">
+    <div class="step">
+      <div class="n">LANGKAH 1</div>
+      <div class="ic ico" style="background:#DBEAFE;color:#2563EB">&#xE8EC;</div>
+      <h3>Buat bidang</h3>
+      <p>Area hidup yang ingin dikembangkan: kesehatan, pemrograman, bahasa, keuangan, karier, dan sebagainya.</p>
+    </div>
+    <div class="step">
+      <div class="n">LANGKAH 2</div>
+      <div class="ic ico" style="background:#FEF3C7;color:#D97706">&#xE7C1;</div>
+      <h3>Tetapkan milestone</h3>
+      <p><b>Numerik</b> (0 → 100 km) atau <b>Checklist</b> (selesai/belum), lengkap dengan prioritas dan tenggat.</p>
+    </div>
+    <div class="step">
+      <div class="n">LANGKAH 3</div>
+      <div class="ic ico" style="background:#F3E8FF;color:#9333EA">&#xE70F;</div>
+      <h3>Catat progres</h3>
+      <p>Nilai terbaru, cerita singkat tentang apa yang dilakukan, dan skor refleksi diri dari 1 sampai 5.</p>
+    </div>
+    <div class="step">
+      <div class="n">LANGKAH 4</div>
+      <div class="ic ico" style="background:#DCFCE7;color:#16A34A">&#xE73E;</div>
+      <h3>Capai target</h3>
+      <p>Status berubah sendiri menjadi <b>Tercapai</b> begitu nilai menyentuh target, lalu muncul ucapan selamat.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gap-l"></div>
+
+<!-- ============ PROGRES ============ -->
+<section class="section">
+  <h2>Persentase dihitung otomatis dari catatanmu</h2>
+  <div class="duo">
+    <div class="card">
+      <div class="formula">
+        Progres =
+        <span class="frac"><span>nilai terakhir − nilai awal</span><span>target − nilai awal</span></span>
+        × 100%
+      </div>
+      <div class="ex">
+        <div class="top"><b>Lari total 100 km</b><span>0 → 100 km · kini 62 km</span></div>
+        <div class="track"><div style="width:62%;background:var(--green)"></div></div>
+        <small>62% — target naik</small>
+      </div>
+      <div class="ex">
+        <div class="top"><b>Berat badan 68 kg</b><span>75 → 68 kg · kini 71,5 kg</span></div>
+        <div class="track"><div style="width:50%;background:var(--teal)"></div></div>
+        <small>50% — target menurun juga bisa</small>
+      </div>
+      <div class="status">
+        <span class="badge" style="background:#64748B">Direncanakan</span><span class="arr ico">&#xE76C;</span>
+        <span class="badge" style="background:#2563EB">Berjalan</span><span class="arr ico">&#xE76C;</span>
+        <span class="badge" style="background:#16A34A">Tercapai</span>
+        <span style="color:var(--muted);margin-left:4px">atau</span>
+        <span class="badge" style="background:#DC2626">Dibatalkan</span>
+      </div>
+    </div>
+    <div>
+      <div class="frame"><img src="img/detail.png" alt="Grafik nilai milestone terhadap target"><div class="won"><i class="ico">&#xE73E;</i> Tercapai · 100 / 100 km</div></div>
+      <div class="cap"><i class="ico">&#xE73E;</i> Grafik nilai terhadap target: catatan terakhir menyentuh 100 km, status langsung Tercapai.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gap-l"></div>
+
+<!-- ============ FITUR ============ -->
+<section class="section">
+  <h2>Semua yang dibutuhkan untuk bertumbuh secara terarah</h2>
+  <div class="features">
+    <div class="feat"><div class="ic ico" style="background:#DBEAFE;color:#2563EB">&#xE80F;</div><div><h4>Dashboard &amp; streak</h4><p>Statistik, grafik mingguan, dan hari beruntun mencatat.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#FEF3C7;color:#D97706">&#xE787;</div><div><h4>Tenggat terdekat</h4><p>Milestone yang jatuh tempo dalam 30 hari atau sudah terlambat.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#FCE7F3;color:#DB2777">&#xE721;</div><div><h4>Cari, filter, urutkan</h4><p>Pencarian judul, filter bidang &amp; status, 6 urutan, dan pagination.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#F3E8FF;color:#9333EA">&#xE81C;</div><div><h4>Linimasa</h4><p>Perjalanan perkembangan tersusun kronologis per tanggal.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#CCFBF1;color:#0D9488">&#xE9D2;</div><div><h4>Laporan &amp; ekspor CSV</h4><p>Ringkasan per periode dan per bidang, siap dibuka di Excel.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#E0E7FF;color:#4F46E5">&#xE708;</div><div><h4>Mode gelap / terang</h4><p>Tema Fluent, tersimpan per akun dan dipulihkan saat login.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#DCFCE7;color:#16A34A">&#xE716;</div><div><h4>Dua peran</h4><p>Pengguna mengelola datanya; Administrator mengelola akun.</p></div></div>
+    <div class="feat"><div class="ic ico" style="background:#FEE2E2;color:#DC2626">&#xE72E;</div><div><h4>Data pribadi</h4><p>Bidang, milestone, dan catatan hanya terlihat oleh pemiliknya.</p></div></div>
+  </div>
+</section>
+
+<div class="gap-l"></div>
+
+<!-- ============ TEKNIS ============ -->
+<section class="section">
+  <h2>Arsitektur MVVM dengan ADO.NET dan SQL Server</h2>
+  <div class="tech">
+    <div>
+      <h3>Lapisan aplikasi</h3>
+      <div class="layers">
+        <div class="layer"><b>View</b><span>XAML &amp; binding</span></div><div class="link ico">&#xE76C;</div>
+        <div class="layer"><b>ViewModel</b><span>state &amp; ICommand</span></div><div class="link ico">&#xE76C;</div>
+        <div class="layer"><b>Service</b><span>validasi &amp; transaksi</span></div><div class="link ico">&#xE76C;</div>
+        <div class="layer"><b>Repository</b><span>SQL berparameter</span></div><div class="link ico">&#xE76C;</div>
+        <div class="layer db"><b>SQL Server</b><span>SIP_DB</span></div>
+      </div>
+      <div class="erd">
+        <span class="t">Users</span><span class="r">1─*</span><span class="t">Bidang</span><span class="r">1─*</span><span class="t">Milestone</span><span class="r">1─*</span><span class="t">CatatanProgres</span>
+        <span style="width:10px"></span><span class="t">Users</span><span class="r">1─*</span><span class="t">Aktivitas</span>
+      </div>
+    </div>
+    <div>
+      <h3>Keamanan &amp; integritas</h3>
+      <ul class="sec">
+        <li><i class="ico">&#xE73E;</i><span><b>Password di-hash</b> dengan PBKDF2-SHA256, 100.000 iterasi, salt acak.</span></li>
+        <li><i class="ico">&#xE73E;</i><span><b>Query berparameter</b> di semua akses data, aman dari SQL injection.</span></li>
+        <li><i class="ico">&#xE73E;</i><span><b>Setiap perubahan</b> disimpan dalam transaksi bersama log aktivitasnya.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>halaman<br>+ 5 dialog formulir</span></div>
+    <div class="stat"><b>5</b><span>tabel dengan<br>FK, unique &amp; check</span></div>
+    <div class="stat"><b>23</b><span>kebutuhan fungsional<br>di PRD</span></div>
+    <div class="stat"><b>0</b><span>library chart: grafik<br>digambar dengan WPF</span></div>
+  </div>
+</section>
+
+<footer>
+  <span><b>SIP — Sistem Informasi Perkembangan</b> · Aplikasi desktop WPF</span>
+  <span>PBKK C · Pertemuan 7 · 2026</span>
+</footer>
+
+</body>
+</html>
