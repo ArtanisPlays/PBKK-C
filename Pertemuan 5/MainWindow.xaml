@@ -1,0 +1,215 @@
+<Window x:Class="PBKKC.Pertemuan5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Student Management System — PBKK C Pertemuan 5"
+        Height="780" Width="1200"
+        MinHeight="640" MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="24,16">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Student Management System" Foreground="White" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="PBKK C — Pertemuan 5 • WPF + SQL Server Student Manager" Foreground="#BFDBFE" FontSize="12.5" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Border x:Name="DbStatusBadge" DockPanel.Dock="Right" Background="#166534" CornerRadius="14" Padding="12,6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="DbStatusDot" Width="8" Height="8" Fill="#4ADE80" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="DbStatusText" Text="Database Connected" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- Statistics Strip -->
+        <UniformGrid Grid.Row="1" Columns="5" Margin="20,16,20,0">
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="TOTAL MAHASISWA" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="StatTotalText" Text="0" FontSize="26" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="INFORMATIKA" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="StatInformatikaText" Text="0" FontSize="26" FontWeight="Bold" Foreground="#2563EB" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="SISTEM INFORMASI" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="StatSiText" Text="0" FontSize="26" FontWeight="Bold" Foreground="#0D9488" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="LAKI-LAKI" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="StatMaleText" Text="0" FontSize="26" FontWeight="Bold" Foreground="#4F46E5" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                <StackPanel>
+                    <TextBlock Text="PEREMPUAN" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}"/>
+                    <TextBlock x:Name="StatFemaleText" Text="0" FontSize="26" FontWeight="Bold" Foreground="#DB2777" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Main Workspace -->
+        <Grid Grid.Row="2" Margin="20,16,20,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Input Mahasiswa Card -->
+            <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="10" Padding="18">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <TextBlock x:Name="FormTitleText" Text="Input Mahasiswa" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock x:Name="FormSubtitleText" Text="Tambahkan atau perbarui data mahasiswa" FontSize="12" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                        <TextBlock x:Name="FeedbackText" Text="" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10" Foreground="{StaticResource DangerBrush}" Visibility="Collapsed"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="SaveButton" Grid.Column="0" Content="Simpan Data" Style="{StaticResource PrimaryButton}" Click="SaveButton_Click"/>
+                            <Button x:Name="ResetButton" Grid.Column="2" Content="Reset" Style="{StaticResource SecondaryButton}" Click="ResetButton_Click"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="NIM" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="NimTextBox" MaxLength="20" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Nama Lengkap" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="NamaTextBox" MaxLength="100" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Jurusan" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="JurusanComboBox" Margin="0,0,0,12" SelectedIndex="0">
+                                <ComboBoxItem Content="Teknik Informatika"/>
+                                <ComboBoxItem Content="Sistem Informasi"/>
+                                <ComboBoxItem Content="Teknologi Informasi"/>
+                                <ComboBoxItem Content="Teknik Komputer"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Gender" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,6"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <RadioButton x:Name="MaleRadio" Content="Laki-laki" GroupName="GenderGroup" IsChecked="True" Margin="0,0,20,0" FontSize="13"/>
+                                <RadioButton x:Name="FemaleRadio" Content="Perempuan" GroupName="GenderGroup" FontSize="13"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Email" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4"/>
+                            <TextBox x:Name="EmailTextBox" MaxLength="120"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- DataGrid & Search Card -->
+            <Border Grid.Column="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="10" Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Search bar -->
+                    <DockPanel Grid.Row="0" LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Daftar Mahasiswa" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                            <TextBlock x:Name="TableInfoText" Text="Menampilkan 0 data" FontSize="12" Foreground="{StaticResource TextMuted}"/>
+                        </StackPanel>
+                        <Button DockPanel.Dock="Right" Content="Muat Ulang" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="RefreshButton_Click"/>
+                        <Grid HorizontalAlignment="Right" Width="280">
+                            <TextBox x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged"/>
+                            <TextBlock x:Name="SearchPlaceholder" Text="Cari NIM, Nama, atau Jurusan..." Foreground="#94A3B8" FontSize="12.5" VerticalAlignment="Center" Margin="11,0,0,0" IsHitTestVisible="False"/>
+                        </Grid>
+                    </DockPanel>
+
+                    <!-- Students DataGrid -->
+                    <DataGrid x:Name="StudentsDataGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E2E8F0"
+                              RowHeight="40"
+                              ColumnHeaderHeight="38"
+                              SelectionMode="Single"
+                              BorderBrush="{StaticResource BorderBrushLight}"
+                              BorderThickness="1"
+                              Background="White"
+                              AlternatingRowBackground="#F8FAFC"
+                              FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                                <Setter Property="Foreground" Value="#334155"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="10,0"/>
+                                <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="NIM" Binding="{Binding NIM}" Width="115"/>
+                            <DataGridTextColumn Header="Nama" Binding="{Binding Nama}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Jurusan" Binding="{Binding Jurusan}" Width="1.1*"/>
+                            <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="92"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.3*"/>
+                            <DataGridTemplateColumn Header="Aksi" Width="138">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Button Content="Edit"
+                                                    Style="{StaticResource SmallActionButton}"
+                                                    Background="#DBEAFE"
+                                                    Foreground="#1D4ED8"
+                                                    Margin="0,0,6,0"
+                                                    Click="RowEditButton_Click"/>
+                                            <Button Content="Hapus"
+                                                    Style="{StaticResource SmallActionButton}"
+                                                    Background="#FEE2E2"
+                                                    Foreground="#B91C1C"
+                                                    Click="RowDeleteButton_Click"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Footer status -->
+        <Border Grid.Row="3" Background="#E2E8F0" Padding="20,8">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Right" Text="SQL Server LocalDB • StudentManagerDB" FontSize="12" Foreground="#475569"/>
+                <TextBlock x:Name="StatusFooterText" Text="Siap digunakan." FontSize="12" Foreground="#334155"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

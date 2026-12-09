@@ -1,0 +1,48 @@
+<h1>Pertemuan 5 PBKK C: Membuat Program Student Manager dengan WPF dan SQL Server</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 5 — Program Student Manager dengan WPF<br />
+<strong>Teknologi:</strong> C#, WPF, .NET 10, ADO.NET (<code>Microsoft.Data.SqlClient</code>), dan SQL Server LocalDB</p>
+
+<p>Pada pertemuan ini saya membangun aplikasi desktop <strong>Student Management System</strong> berbasis WPF untuk mengelola data mahasiswa secara persisten menggunakan database SQL Server. Aplikasi ini memperluas pendekatan form dan tabel pada pertemuan sebelumnya dengan menambahkan penyimpanan database, kartu statistik otomatis, pencarian langsung, serta tombol aksi <em>Edit</em> dan <em>Hapus</em> pada setiap baris data.</p>
+
+<h2>1. Tampilan Aplikasi</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Student Management System WPF" src="Pratinjau-Aplikasi.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau aplikasi Student Management System dengan status koneksi SQL Server aktif dan data awal termuat. (Saat mengunggah ke Blogger, sisipkan ulang file <code>Pratinjau-Aplikasi.png</code> melalui fitur Sisipkan Gambar Blogger.)</em></p>
+</div>
+
+<h2>2. Deskripsi Studi Kasus dan Fitur</h2>
+<p>Aplikasi dirancang untuk memudahkan pengelolaan data mahasiswa dalam satu tampilan terpadu yang terdiri dari panel input, ringkasan statistik, kotak pencarian, dan tabel data:</p>
+<ul>
+  <li><strong>Input Mahasiswa:</strong> Formulir tervalidasi untuk mengisi NIM (numerik dan unik), Nama Lengkap, Jurusan (<em>Teknik Informatika</em>, <em>Sistem Informasi</em>, <em>Teknologi Informasi</em>, <em>Teknik Komputer</em>), Gender (<em>Laki-laki</em> / <em>Perempuan</em>), dan Email.</li>
+  <li><strong>Kartu Informasi &amp; Statistik:</strong> Menghitung secara otomatis jumlah <em>Total Mahasiswa</em>, mahasiswa <em>Informatika</em>, <em>Sistem Informasi</em>, <em>Laki-laki</em>, dan <em>Perempuan</em> setiap kali data bertambah, berubah, atau dihapus.</li>
+  <li><strong>Pencarian Real-time:</strong> Memfilter daftar mahasiswa berdasarkan NIM, Nama, Jurusan, atau Email langsung melalui query SQL terparameter.</li>
+  <li><strong>DataGrid dengan Aksi Baris:</strong> Menampilkan seluruh data mahasiswa beserta tombol <em>Edit</em> untuk memuat data ke formulir dan tombol <em>Hapus</em> dengan dialog konfirmasi.</li>
+  <li><strong>Indikator Status Database:</strong> Menampilkan badge <em>Database Connected</em> pada header untuk memastikan koneksi ke <code>StudentManagerDB</code> aktif.</li>
+</ul>
+
+<h2>3. Arsitektur dan Struktur Proyek</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>Pertemuan 5/
+  PBKKC.Pertemuan5.sln
+  PBKKC.Pertemuan5.csproj
+  appsettings.json
+  App.xaml / App.xaml.cs
+  MainWindow.xaml / MainWindow.xaml.cs
+  Models/Student.cs
+  Data/StudentDatabase.cs
+  Database/StudentManagerDB.sql
+  Pratinjau-Aplikasi.png
+  Penjelasan-Blogger.html</code></pre>
+<p>Pemisahan tanggung jawab dilakukan dengan menempatkan entitas pada <code>Models/Student.cs</code> dan seluruh operasi database (pembuatan database/tabel otomatis, <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) pada <code>Data/StudentDatabase.cs</code>. Seluruh perintah SQL menggunakan <code>SqlParameter</code> untuk mencegah <em>SQL Injection</em>.</p>
+
+<h2>4. Cara Menjalankan</h2>
+<p>Pastikan .NET 10 SDK dan SQL Server Express LocalDB telah terpasang, lalu jalankan perintah berikut dari direktori proyek:</p>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 5"
+dotnet run</code></pre>
+<p>Saat pertama kali dijalankan, aplikasi otomatis membuat database <code>StudentManagerDB</code> beserta tabel <code>dbo.Students</code> dan mengisi 6 data contoh jika tabel masih kosong.</p>
+
+<h2>5. Kesimpulan</h2>
+<p>Melalui tugas ini, aplikasi Student Manager dengan WPF telah berhasil mengintegrasikan antarmuka XAML yang responsif dengan penyimpanan relasional SQL Server, validasi data sisi aplikasi, perhitungan statistik dinamis, pencarian langsung, dan operasi CRUD penuh.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%205">LINK CODE</a></p>
