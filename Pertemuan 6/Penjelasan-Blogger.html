@@ -1,0 +1,63 @@
+<h1>Pertemuan 6 PBKK C: Hands-On Lab Student Registration App (SQL Server &amp; WPF ADO.NET)</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 6 — Hands-On Lab Student Registration App (Part 1 &amp; Part 2)<br />
+<strong>Teknologi:</strong> SQL Server LocalDB, T-SQL, C#, WPF, .NET 10, dan ADO.NET (<code>Microsoft.Data.SqlClient</code>)</p>
+
+<p>Pada pertemuan ini saya menyelesaikan dua bagian utama <em>Hands-On Lab</em> Student Registration App: membangun skema database relasional beserta 4 SQL Challenges di SQL Server (<strong>Part 1</strong>), lalu menghubungkannya ke aplikasi desktop WPF C# menggunakan <strong>ADO.NET</strong> (<strong>Part 2</strong>).</p>
+
+<h2>1. Tampilan Aplikasi</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Student Registration App ADO.NET" src="Pratinjau-Aplikasi.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau aplikasi Student Registration App yang terhubung langsung ke <code>StudentRegistrationDB</code> via ADO.NET. (Sisipkan ulang file <code>Pratinjau-Aplikasi.png</code> saat mengunggah ke Blogger.)</em></p>
+</div>
+
+<h2>2. Part 1 — Membangun Database SQL Server &amp; Challenges</h2>
+<p>Database <code>StudentRegistrationDB</code> dirancang secara ternormalisasi dengan dua tabel utama, satu <em>view</em>, dan satu <em>stored procedure</em>:</p>
+<ul>
+  <li><strong>Tabel <code>dbo.Departments</code>:</strong> Menyimpan daftar departemen (IF, SI, TI, TK) beserta fakultasnya.</li>
+  <li><strong>Tabel <code>dbo.Students</code>:</strong> Menyimpan biodata mahasiswa lengkap dengan <code>FOREIGN KEY</code> ke <code>Departments</code>, constraint unik pada <code>NIM</code> dan <code>Email</code>, serta constraint <code>CHECK (GPA BETWEEN 0.00 AND 4.00)</code>.</li>
+  <li><strong>View <code>dbo.vw_StudentDirectory</code>:</strong> Menggabungkan data mahasiswa dengan kode dan nama departemen untuk mempermudah pembacaan di aplikasi.</li>
+  <li><strong>Stored Procedure <code>dbo.sp_RegisterStudent</code>:</strong> Menangani proses registrasi baru sekaligus validasi duplikasi NIM di sisi database.</li>
+</ul>
+<p>Keempat <strong>SQL Challenges</strong> pada <code>Database/03_Challenges.sql</code> mencakup:</p>
+<ol>
+  <li><strong>Challenge 1 (Filter &amp; Sorting):</strong> Menampilkan mahasiswa dengan IPK &ge; 3.70 diurutkan dari IPK tertinggi.</li>
+  <li><strong>Challenge 2 (Agregasi &amp; GROUP BY):</strong> Menghitung jumlah mahasiswa, rata-rata IPK, dan komposisi gender untuk tiap departemen.</li>
+  <li><strong>Challenge 3 (Transaksi UPDATE):</strong> Simulasi penyesuaian IPK angkatan 2024 di dalam blok <code>BEGIN TRANSACTION ... ROLLBACK</code>.</li>
+  <li><strong>Challenge 4 (JOIN Lintas Tabel):</strong> Menampilkan daftar mahasiswa Teknik Informatika angkatan 2024 lengkap dengan data departemen dan fakultas.</li>
+</ol>
+
+<h2>3. Part 2 — Aplikasi WPF + C# dengan ADO.NET</h2>
+<p>Lapisan akses data di <code>Data/RegistrationRepository.cs</code> menggunakan <code>SqlConnection</code>, <code>SqlCommand</code>, <code>SqlDataReader</code>, dan <code>SqlDataAdapter</code>:</p>
+<ul>
+  <li><strong>Create:</strong> Memanggil <code>dbo.sp_RegisterStudent</code> menggunakan <code>CommandType.StoredProcedure</code>.</li>
+  <li><strong>Read &amp; Filter:</strong> Membaca <code>dbo.vw_StudentDirectory</code> dengan filter departemen dan pencarian kata kunci.</li>
+  <li><strong>Update &amp; Delete:</strong> Memperbarui dan menghapus data mahasiswa menggunakan query terparameter (<code>SqlParameter</code>).</li>
+  <li><strong>Tab SQL Challenges:</strong> Menyediakan eksekutor interaktif di dalam aplikasi untuk menjalankan langsung Challenge 1–4 dan melihat hasil tabelnya.</li>
+</ul>
+
+<h2>4. Struktur Proyek</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>Pertemuan 6/
+  PBKKC.Pertemuan6.sln
+  PBKKC.Pertemuan6.csproj
+  appsettings.json
+  Database/
+    01_CreateDatabase.sql
+    02_SeedData.sql
+    03_Challenges.sql
+  Models/Department.cs
+  Models/StudentRecord.cs
+  Data/RegistrationRepository.cs
+  MainWindow.xaml / MainWindow.xaml.cs
+  Pratinjau-Aplikasi.png
+  Penjelasan-Blogger.html</code></pre>
+
+<h2>5. Cara Menjalankan</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 6"
+dotnet run</code></pre>
+
+<h2>6. Kesimpulan</h2>
+<p>Melalui Hands-On Lab ini, perancangan database relasional SQL Server (tabel, relasi, view, stored procedure, dan query analitik) telah terintegrasi penuh dengan aplikasi desktop WPF melalui ADO.NET secara aman dan terstruktur.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%206">LINK CODE</a></p>
