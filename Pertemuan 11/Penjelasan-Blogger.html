@@ -1,0 +1,35 @@
+<h1>Pertemuan 11 PBKK C: Model dalam CodeIgniter 4 — Sistem Autentikasi &amp; Otorisasi ShopEase</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 11 — Model dalam CI (Authentication &amp; Authorization pada ShopEase)<br />
+<strong>Teknologi:</strong> CodeIgniter 4, PHP 8.2+, MySQL (<code>db_shopease</code>), Session, Filter, dan Bootstrap 5</p>
+
+<p>Melanjutkan aplikasi <strong>ShopEase</strong> dari Pertemuan 10, pada pertemuan ini saya mengimplementasikan sistem <strong>autentikasi dan otorisasi berbasis role</strong> (<code>customer</code>, <code>admin</code>, dan <code>operator</code>) menggunakan <code>UserModel</code>, <code>AuthController</code>, dan <code>AuthFilter</code> di CodeIgniter 4.</p>
+
+<h2>1. Tampilan Halaman Autentikasi</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Autentikasi ShopEase" src="Pratinjau-Aplikasi.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau halaman login ShopEase dengan proteksi CSRF dan akun demo pengujian multi-role.</em></p>
+</div>
+
+<h2>2. Komponen Utama yang Diimplementasikan</h2>
+<ul>
+  <li><strong>Model (<code>app/Models/UserModel.php</code>):</strong> Menghubungkan aplikasi ke tabel <code>users</code> pada <code>db_shopease</code> dengan primary key <code>id_user</code> dan timestamp otomatis (<code>created_at</code>, <code>updated_at</code>).</li>
+  <li><strong>Registrasi Aman (<code>GET/POST /register</code>):</strong> Memvalidasi nama, keunikan email, panjang password minimal 8 karakter, kecocokan konfirmasi password, lalu mengenkripsi password memakai <code>password_hash()</code>. Formulir publik selalu menetapkan role <code>customer</code>.</li>
+  <li><strong>Login &amp; Manajemen Session (<code>GET/POST /login</code>):</strong> Memverifikasi password dengan <code>password_verify()</code>, menjalankan <code>session()-&gt;regenerate(true)</code> untuk mencegah <em>session fixation</em>, lalu mengarahkan pengguna sesuai rolenya (<code>/admin</code>, <code>/operator</code>, atau <code>/</code>).</li>
+  <li><strong>Otorisasi via Filter (<code>app/Filters/AuthFilter.php</code>):</strong> Didaftarkan sebagai alias <code>'auth'</code> di <code>app/Config/Filters.php</code> untuk memblokir akses halaman terlindungi tanpa login maupun akses lintas role.</li>
+  <li><strong>Logout (<code>POST /logout</code>):</strong> Menggunakan metode <code>POST</code> lengkap dengan <code>csrf_field()</code> untuk mengakhiri session.</li>
+</ul>
+
+<h2>3. Pengujian Skenario</h2>
+<p>Seluruh skenario praktikum telah diuji: registrasi akun baru, penolakan email duplikat/password &lt; 8 karakter, login dengan kredensial valid dan invalid, redirect otomatis ke halaman terlindungi (<code>/admin</code>, <code>/operator</code>) saat belum login, serta logout.</p>
+
+<h2>4. Cara Menjalankan</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 11\shopease"
+.\serve.bat</code></pre>
+<p>Buka <code>http://localhost:8084/login</code> atau <code>http://localhost:8084/register</code>.</p>
+
+<h2>5. Kesimpulan</h2>
+<p>Integrasi Model, Controller, View, Session, dan Filter pada CodeIgniter 4 membentuk fondasi keamanan aplikasi yang siap digunakan untuk membatasi akses modul Admin CRUD Produk dan Kategori pada pertemuan berikutnya.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%2011">LINK CODE</a></p>
