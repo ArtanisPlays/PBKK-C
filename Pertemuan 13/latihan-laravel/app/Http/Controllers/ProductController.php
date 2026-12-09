@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+
+class ProductController extends Controller
+{
+    public function index()
+    {
+        $products = Product::orderBy('id')->get();
+        return view('product.display', [
+            'products' => $products,
+        ]);
+    }
+
+    public function show(int $id)
+    {
+        $product = Product::findOrFail($id);
+        return view('product.detail', [
+            'product' => $product,
+        ]);
+    }
+}

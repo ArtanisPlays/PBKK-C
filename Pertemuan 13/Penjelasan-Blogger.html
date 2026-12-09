@@ -1,0 +1,33 @@
+<h1>Pertemuan 13 PBKK C: Membuat Halaman Pertama (Hello World) dengan Framework Laravel</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 13 — Hello World Laravel (Pengenalan Routing, Model, Controller, &amp; Blade View)<br />
+<strong>Teknologi:</strong> Laravel 12, PHP 8.4, Eloquent ORM, Blade Template Engine, SQLite, dan Bootstrap 5</p>
+
+<p>Pada pertemuan ini saya membuat proyek pertama menggunakan kerangka kerja <strong>Laravel</strong> untuk memahami alur kerja <strong>MVC (Model–View–Controller)</strong> secara langsung—mulai dari definisi route di <code>routes/web.php</code>, pembuatan <em>Eloquent Model</em>, <em>Controller</em>, hingga tampilan antarmuka menggunakan <strong>Blade</strong>.</p>
+
+<h2>1. Tampilan Aplikasi</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Hello World Laravel" src="Pratinjau-Aplikasi.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau halaman utama proyek Hello World Laravel dengan navigasi ke Closure Route, WelcomeController, dan demo MVC Products.</em></p>
+</div>
+
+<h2>2. Implementasi Komponen MVC Laravel</h2>
+<ul>
+  <li><strong>Routing (<code>routes/web.php</code>):</strong> Mempraktikkan dua gaya routing sesuai materi—<em>Closure Route</em> (<code>GET /helo</code> mengembalikan <code>"Hello World"</code>) serta <em>Controller Action Route</em> (<code>/</code>, <code>/hello</code>, <code>/products</code>, dan <code>/products/{id}</code>).</li>
+  <li><strong>Model &amp; Migration (<code>app/Models/Product.php</code>):</strong> Menggunakan <strong>Eloquent ORM</strong> dengan migrasi tabel <code>products</code> dan <code>ProductSeeder</code> (4 data produk awal) pada database SQLite bawaan Laravel sehingga proyek langsung siap dijalankan.</li>
+  <li><strong>Controller (<code>WelcomeController</code> &amp; <code>ProductController</code>):</strong> Memisahkan logika pengambilan data dari tampilan serta memanfaatkan <code>Product::orderBy('id')-&gt;get()</code> dan <code>Product::findOrFail($id)</code>.</li>
+  <li><strong>Blade Views (<code>resources/views/</code>):</strong> Menggunakan pewarisan layout (<code>layouts/app.blade.php</code>) untuk halaman <code>welcome.blade.php</code>, <code>hello.blade.php</code>, <code>product/display.blade.php</code>, dan <code>product/detail.blade.php</code>.</li>
+</ul>
+
+<h2>3. Cara Menjalankan</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 13\latihan-laravel"
+php artisan migrate
+php artisan db:seed --class=ProductSeeder
+.\serve.bat</code></pre>
+<p>Setelah server berjalan, buka <code>http://127.0.0.1:8086/</code>, <code>/helo</code>, <code>/hello</code>, dan <code>/products</code>.</p>
+
+<h2>4. Kesimpulan</h2>
+<p>Melalui latihan ini, alur request pada Laravel (Route &rarr; Controller &rarr; Eloquent Model &rarr; Blade View) telah berjalan lengkap dan menjadi bekal penting untuk pengembangan aplikasi web modern dengan Laravel.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%2013">LINK CODE</a></p>
