@@ -1,0 +1,52 @@
+<h1>Pertemuan 9 PBKK C: Instalasi dan Implementasi CodeIgniter 4 dengan Template SB Admin</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 9 — Instalasi &amp; Implementasi CodeIgniter 4 (SB Admin)<br />
+<strong>Teknologi:</strong> CodeIgniter 4, PHP 8.2+, MySQL, Bootstrap 5, dan SB Admin Layout</p>
+
+<p>Pada pertemuan ini saya memulai pengembangan aplikasi web berbasis kerangka kerja <strong>CodeIgniter 4</strong> yang terhubung dengan database <strong>MySQL</strong> serta menggunakan tata letak dashboard <strong>SB Admin</strong>. Praktikum dibagi menjadi dua proyek latihan: <strong>Latihan 1 (Biodata &amp; Warm-up CI4)</strong> dan <strong>Latihan 2 (Sistem Informasi Akademik / SIAKAD)</strong>.</p>
+
+<h2>1. Pratinjau Aplikasi</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Latihan 1 Biodata CI4" src="Pratinjau-Latihan1.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau Latihan 1: Halaman Biodata dan Log Pembelajaran CodeIgniter 4 terintegrasi MySQL.</em></p>
+</div>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau Latihan 2 SIAKAD CI4" src="Pratinjau-SIAKAD.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau Latihan 2: Dashboard Sistem Informasi Akademik (SIAKAD) dengan layout SB Admin.</em></p>
+</div>
+
+<h2>2. Latihan 1 — Biodata &amp; Warm-up CodeIgniter 4</h2>
+<p>Latihan pertama memastikan instalasi CodeIgniter 4, konfigurasi file <code>.env</code>, dan koneksi driver <code>MySQLi</code> berjalan dengan baik:</p>
+<ul>
+  <li>Mengambil profil biodata (nama, NRP, program studi, kelas, email, dan daftar keahlian) dari tabel <code>biodata</code> di database <code>db_pbkk_latihan1</code>.</li>
+  <li>Menyediakan formulir tambah dan hapus catatan belajar (<code>catatan_belajar</code>) dengan proteksi CSRF dan validasi input.</li>
+  <li>Menggunakan gaya sidebar gradien biru, topbar, dan kartu statistik berkode warna khas <em>SB Admin</em>.</li>
+</ul>
+
+<h2>3. Latihan 2 — Sistem Informasi Akademik (SIAKAD)</h2>
+<p>Latihan kedua mengimplementasikan aplikasi mini SIAKAD dengan database relasional <code>db_pbkk_siakad</code> (tabel <code>mahasiswa</code>, <code>mata_kuliah</code>, dan <code>dosen</code>):</p>
+<ul>
+  <li><strong>Dashboard Akademik:</strong> Menampilkan 4 kartu metrik (Total Mahasiswa, Total Mata Kuliah, Dosen Pengampu, Rata-rata IPK), daftar mahasiswa terbaru, dan ringkasan kurikulum.</li>
+  <li><strong>Manajemen Mahasiswa:</strong> Menampilkan tabel mahasiswa lengkap dengan pencarian (NRP/Nama/Prodi), formulir tambah mahasiswa dengan validasi NRP unik, serta aksi hapus.</li>
+  <li><strong>Mata Kuliah &amp; Dosen:</strong> Menampilkan relasi mata kuliah dan dosen pengampu melalui query <code>JOIN</code> pada <code>MataKuliahModel</code>.</li>
+</ul>
+
+<h2>4. Struktur Folder</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>Pertemuan 9/
+  Pratinjau-Latihan1.png
+  Pratinjau-SIAKAD.png
+  Penjelasan-Blogger.html
+  latihan1-biodata/
+    app/ (Config, Controllers, Models, Views)
+    database/db_pbkk_latihan1.sql
+    serve.bat / serve.ps1
+  latihan2-siakad/
+    app/ (Config, Controllers, Models, Views)
+    database/db_pbkk_siakad.sql
+    serve.bat / serve.ps1</code></pre>
+
+<h2>5. Kesimpulan</h2>
+<p>Kedua latihan membuktikan bahwa pola MVC CodeIgniter 4 memisahkan logika akses database (Model), kontrol alur request (Controller), dan antarmuka SB Admin (View) secara bersih dan mudah dikembangkan ke aplikasi yang lebih besar pada pertemuan selanjutnya.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%209">LINK CODE</a></p>
