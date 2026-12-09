@@ -1,0 +1,38 @@
+<h1>Pertemuan 10 PBKK C: MVC dan Routing CodeIgniter 4 — ShopEase Online Store</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 10 — Hands-On Lab MVC &amp; Routing CI4 (ShopEase)<br />
+<strong>Teknologi:</strong> CodeIgniter 4, PHP 8.2+, MySQL (<code>db_shopease</code>), dan Bootstrap 5</p>
+
+<p>Pada pertemuan ini saya membangun fondasi aplikasi e-commerce <strong>ShopEase: Online Store</strong> menggunakan <strong>CodeIgniter 4</strong>. Fokus implementasi meliputi perancangan database relasional <code>db_shopease</code> sesuai PRD, pengisian minimal 10 data produk awal, serta penerapan arsitektur <strong>Model–View–Controller (MVC)</strong> dan <strong>Routing</strong> untuk halaman katalog, detail produk, <em>About</em>, dan <em>Contact</em>.</p>
+
+<h2>1. Tampilan Aplikasi</h2>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Pratinjau ShopEase Pertemuan 10" src="Pratinjau-Aplikasi.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pratinjau halaman utama ShopEase menampilkan katalog produk langsung dari database MySQL beserta filter kategori dan pencarian.</em></p>
+</div>
+
+<h2>2. Struktur Database <code>db_shopease</code></h2>
+<p>Skrip <code>shopease/database/db_shopease.sql</code> membentuk seluruh entitas utama sesuai ERD PRD ShopEase beserta constraint <em>Primary Key</em> dan <em>Foreign Key</em>:</p>
+<ul>
+  <li><strong>Pengguna &amp; Alamat:</strong> <code>users</code>, <code>addresses</code>.</li>
+  <li><strong>Katalog Produk:</strong> <code>categories</code>, <code>products</code>, <code>product_images</code> (dengan 4 kategori dan 10 produk contoh).</li>
+  <li><strong>Transaksi &amp; Pengiriman:</strong> <code>carts</code>, <code>cart_items</code>, <code>orders</code>, <code>order_items</code>, <code>payments</code>, <code>shipments</code>.</li>
+</ul>
+
+<h2>3. Implementasi MVC dan Routing</h2>
+<ul>
+  <li><strong>Routes (<code>app/Config/Routes.php</code>):</strong> Memetakan <code>/</code>, <code>/products/(:segment)</code>, <code>/about</code>, dan <code>/contact</code> ke action pada <code>HomeController</code>.</li>
+  <li><strong>Models (<code>CategoryModel</code> &amp; <code>ProductModel</code>):</strong> Melakukan query <code>JOIN</code> antara <code>products</code> dan <code>categories</code> sekaligus mendukung pencarian kata kunci serta penyaringan kategori.</li>
+  <li><strong>Views (<code>app/Views/layouts/frontend.php</code> &amp; <code>app/Views/frontend/*</code>):</strong> Menggunakan template inheritance CI4 (<code>extend</code> &amp; <code>section</code>) dengan Bootstrap 5.</li>
+</ul>
+
+<h2>4. Cara Menjalankan</h2>
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>cd "Pertemuan 10\shopease"
+.\serve.bat</code></pre>
+<p>Akses aplikasi melalui <code>http://localhost:8083/</code>.</p>
+
+<h2>5. Kesimpulan</h2>
+<p>Fondasi database, model, controller, view, dan routing untuk ShopEase telah selesai dibangun dan siap dikembangkan pada pertemuan berikutnya untuk modul autentikasi pengguna dan CRUD admin.</p>
+
+<p><br /></p>
+<p><a href="https://github.com/ArtanisPlays/PBKK-C/tree/main/Pertemuan%2010">LINK CODE</a></p>
