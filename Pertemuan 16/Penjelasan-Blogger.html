@@ -1,0 +1,153 @@
+<h1>Pertemuan 16 PBKK C (Final Project): Implementasi &amp; Deployment Aplikasi TIKETIN dengan CodeIgniter 4</h1>
+<p><strong>Mata kuliah:</strong> Pemrograman Berbasis Kerangka Kerja C (2026)<br />
+<strong>Pertemuan:</strong> 16 — Final Project (Aplikasi Pemesanan &amp; Pengelolaan Tiket Acara <strong>TIKETIN</strong>)<br />
+<strong>Anggota Kelompok:</strong> Rendy Tanuwijaya (5025241099) &amp; Cornelius Andika (5025241123)<br />
+<strong>Teknologi:</strong> CodeIgniter 4, PHP 8.3, MySQL / TiDB Cloud (Serverless), Docker, Railway, Bootstrap 5, Dompdf, Endroid QR Code, dan PhpSpreadsheet<br />
+<strong>Live Website:</strong> <a href="https://tiketku-production-ca571996.up.railway.app/" target="_blank" rel="noopener">https://tiketku-production-ca571996.up.railway.app/</a><br />
+<strong>Video Demo:</strong> <a href="https://drive.google.com/file/d/1lm69tPWU0ExAMtho7BAUzvTm5aJXCjvf/view?usp=sharing" target="_blank" rel="noopener">Tonton Video Demo Aplikasi</a><br />
+<strong>Repositori GitHub:</strong> <a href="https://github.com/corneliusandika/tiketku" target="_blank" rel="noopener">https://github.com/corneliusandika/tiketku</a></p>
+
+<p>Sebagai proyek akhir (<em>Final Project</em>) mata kuliah Pemrograman Berbasis Kerangka Kerja C, kami mengembangkan sekaligus men-<em>deploy</em> aplikasi <strong>TIKETIN</strong> secara penuh ke <em>cloud</em>. Melanjutkan rancangan <em>landing page</em> pada Pertemuan 14, kini seluruh alur <em>end-to-end</em>—mulai dari katalog acara, autentikasi multi-peran, pemesanan tiket dengan pencegahan <em>overselling</em>, pembayaran berbasis webhook, penerbitan <em>e-ticket</em> PDF &amp; QR Code, validasi check-in kamera, hingga dashboard dan laporan PDF/Excel—telah berjalan aktif dan dapat diakses secara publik.</p>
+
+<h2>1. Akses Aplikasi &amp; Akun Demo</h2>
+<p>Aplikasi TIKETIN dapat langsung dicoba melalui tautan live berikut: <a href="https://tiketku-production-ca571996.up.railway.app/" target="_blank" rel="noopener"><strong>https://tiketku-production-ca571996.up.railway.app/</strong></a>. Untuk menguji masing-masing hak akses (RBAC), tersedia empat akun demo yang telah terisi otomatis beserta lima acara contoh:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95em;">
+  <thead>
+    <tr style="background: #123B72; color: #ffffff; text-align: left;">
+      <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Role</th>
+      <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Email</th>
+      <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Password</th>
+      <th style="padding: 10px 12px; border: 1px solid #cbd5e1;">Hak Akses Utama</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>Super Admin</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>admin@tiketin.id</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>Password123!</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Kelola semua acara, pengguna, kategori, transaksi, laporan, log aktivitas, dan pengaturan sistem</td>
+    </tr>
+    <tr style="background: #f8fafc;">
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>Event Organizer</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>organizer@tiketin.id</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>Password123!</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Kelola acara miliknya, kategori tiket, penugasan petugas, verifikasi/refund, dan laporan</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>Ticket Officer</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>officer@tiketin.id</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>Password123!</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Pemindaian kamera &amp; input manual QR Code untuk check-in pada acara yang ditugaskan</td>
+    </tr>
+    <tr style="background: #f8fafc;">
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><strong>Customer</strong></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>customer@tiketin.id</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;"><code>Password123!</code></td>
+      <td style="padding: 10px 12px; border: 1px solid #cbd5e1;">Cari acara, checkout &amp; booking tiket, bayar tagihan, unduh bukti transaksi &amp; e-ticket PDF</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Tampilan Aplikasi</h2>
+
+<h3>A. Beranda &amp; Katalog Acara (Customer)</h3>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Beranda TIKETIN" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/beranda.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Halaman beranda TIKETIN dengan katalog acara aktif dan navigasi cepat.</em></p>
+</div>
+
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Detail Acara dan Pilih Tiket" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/detail-acara.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Halaman detail acara lengkap dengan kategori tiket, sisa kuota, dan tombol pemesanan.</em></p>
+</div>
+
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="E-Ticket dengan QR Code" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/e-ticket.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Tampilan e-ticket digital lengkap dengan QR Code unik per peserta serta opsi unduh PDF.</em></p>
+</div>
+
+<h3>B. Dashboard Admin, Manajemen Acara, &amp; Laporan</h3>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Dashboard Admin TIKETIN" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/dashboard-admin.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Dashboard ringkasan statistik penjualan 14 hari, acara populer, rekap check-in, dan transaksi terbaru.</em></p>
+</div>
+
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Kelola Acara dan Laporan" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/laporan.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Halaman laporan dengan filter periode/acara serta fitur ekspor ke PDF (Dompdf) dan Excel (PhpSpreadsheet).</em></p>
+</div>
+
+<h3>C. Validasi QR Check-In (Ticket Officer) &amp; Tampilan Mobile</h3>
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Hasil Validasi QR Ticket Officer" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/scan-berhasil.png" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Pemindai QR Code petugas pintu masuk beserta status validasi check-in secara real-time.</em></p>
+</div>
+
+<div class="separator" style="clear: both; text-align: center; margin: 20px 0;">
+  <img alt="Tampilan Mobile TIKETIN" src="https://raw.githubusercontent.com/corneliusandika/tiketku/main/docs/screenshots/beranda-mobile.png" style="max-width: 320px; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);" />
+  <p style="font-size: 0.85em; color: #64748b; margin-top: 8px;"><em>Antarmuka responsif pada layar ponsel.</em></p>
+</div>
+
+<h2>3. Fitur Utama yang Diimplementasikan</h2>
+<ul>
+  <li><strong>Autentikasi &amp; RBAC (4 Role):</strong> Registrasi, login dengan pembatasan 5 percobaan/menit per IP (<code>ThrottleFilter</code>), logout, lupa/reset password melalui email, aktivasi/nonaktif akun, halaman profil, dan riwayat aktivitas untuk Super Admin, Event Organizer, Ticket Officer, serta Customer.</li>
+  <li><strong>Manajemen Acara &amp; Penugasan Petugas:</strong> CRUD acara, kategori acara, jadwal, lokasi, upload poster tervalidasi MIME/ukuran, alur status publikasi (<em>draf</em> &rarr; <em>terbit</em> &rarr; <em>arsip</em>), serta penugasan Ticket Officer per acara.</li>
+  <li><strong>Manajemen Kategori Tiket:</strong> Multi-kategori tiket per acara dengan harga, kuota, batas pembelian per transaksi, periode penjualan, dan status aktif.</li>
+  <li><strong>Booking &amp; Reservasi Stok Atomik:</strong> Checkout dengan data peserta per tiket, kode booking unik, batas waktu pembayaran (default 15 menit), dan pembatalan otomatis saat kedaluwarsa. Perhitungan stok menggunakan rumus <code>available = quota - reserved_qty - sold_qty</code> di dalam transaksi database dengan <code>SELECT ... FOR UPDATE</code> agar tidak terjadi <em>overselling</em>.</li>
+  <li><strong>Pembayaran &amp; Webhook Terverifikasi:</strong> Pembuatan tagihan per metode pembayaran, callback <code>POST /webhooks/payment</code> dengan tanda tangan <strong>HMAC-SHA256</strong> yang bersifat <em>idempotent</em>, penolakan pembayaran terlambat, verifikasi manual, refund, histori pembayaran, dan bukti transaksi PDF.</li>
+  <li><strong>Penerbitan E-Ticket Otomatis:</strong> Terbit satu tiket per peserta segera setelah lunas, dilengkapi kode tiket unik, token QR acak 48 karakter heksadesimal, unduh PDF (Dompdf dengan QR data URI), dan kirim ulang ke email.</li>
+  <li><strong>Validasi QR &amp; Check-In Atomik:</strong> Pemindai kamera maupun input manual yang memverifikasi penugasan petugas, kecocokan acara, status lunas, dan status pemakaian tiket; seluruh percobaan (berhasil maupun ditolak) dicatat pada tabel <code>check_ins</code>.</li>
+  <li><strong>Dashboard &amp; 7 Jenis Laporan:</strong> Grafik penjualan 14 hari, acara populer, rekap check-in, serta 7 laporan (acara, penjualan, pembayaran, pendapatan per acara, per kategori tiket, peserta, kehadiran) yang dapat diekspor ke <strong>PDF</strong> maupun <strong>Excel</strong>.</li>
+  <li><strong>Pengaturan Sistem:</strong> Super Admin dapat mengatur biaya admin, batas waktu pembayaran, email kontak, dan metode pembayaran yang aktif.</li>
+</ul>
+
+<h2>4. Arsitektur Aplikasi &amp; Skema Database</h2>
+<p>Aplikasi dibangun menggunakan arsitektur <strong>MVC + Service Layer</strong> pada CodeIgniter 4 agar aturan bisnis terpisah rapi dari controller dan mudah diuji secara otomatis dengan PHPUnit:</p>
+
+<pre style="background: #f1f5f9; padding: 14px; border-radius: 6px; overflow-x: auto;"><code>tiketku/
+  app/
+    Commands/            # bookings:expire, db:backup, tiketin:admin, tiketin:seed-awal
+    Config/              # Routes.php, Filters.php, Database.php, Tiketin.php
+    Controllers/         # Auth, Home, Event, Customer, Booking, Payment, ETicket, Validation, Dashboard
+      Admin/             # pengguna, kategori, log aktivitas, pengaturan
+      Manage/            # acara, tiket, booking, pembayaran, e-ticket, laporan
+    Filters/             # AuthFilter, GuestFilter, RoleFilter, ThrottleFilter
+    Models/              # 14 model tabel relasional
+    Services/            # BookingService, PaymentService, TicketService, CheckInService,
+                         # NotificationService, QRCodeService, ReportService, ExportService
+    Database/
+      Migrations/        # 15 file migrasi (14 tabel relasional)
+      Seeds/             # RoleSeeder, EventCategorySeeder, UserSeeder, DemoSeeder
+    Views/               # Layout Bootstrap 5 &amp; tampilan tiap role
+  docker/                # apache.conf, php.ini, entrypoint.sh, scheduler.sh, Caddyfile
+  tests/                 # unit/, database/, feature/ (PHPUnit)
+  Dockerfile
+  docker-compose.yml</code></pre>
+
+<p>Skema database terdiri atas <strong>14 tabel relasional</strong>: <code>roles</code>, <code>users</code>, <code>event_categories</code>, <code>events</code>, <code>ticket_categories</code>, <code>bookings</code>, <code>booking_items</code>, <code>payments</code>, <code>e_tickets</code>, <code>check_ins</code>, <code>payment_logs</code>, <code>activity_logs</code>, <code>event_officers</code>, dan <code>settings</code>. Harga tiket disimpan sebagai <em>snapshot</em> di <code>booking_items</code> sehingga perubahan harga di kemudian hari tidak memengaruhi transaksi lama.</p>
+
+<h2>5. Proses Deployment ke Cloud (Docker + Railway + TiDB Cloud)</h2>
+<p>Agar aplikasi dapat diakses publik melalui HTTPS tanpa server lokal, kami men-<em>deploy</em> kontainer aplikasi ke <strong>Railway</strong> dan menghubungkannya ke database relasional <em>managed</em> yang kompatibel dengan MySQL 8 di <strong>TiDB Cloud Starter</strong>:</p>
+<ol>
+  <li><strong>Database Cloud (TiDB Cloud Starter):</strong> Membuat cluster MySQL-compatible di region Singapura (<code>ap-southeast-1</code>), membuat database <code>tiketin</code> (<code>utf8mb4_general_ci</code>), serta mengaktifkan koneksi terenkripsi <strong>TLS (port 4000)</strong> dengan menambahkan dukungan <code>DB_SSL=true</code> dan <code>ca-certificates</code> pada <code>app/Config/Database.php</code> dan <code>Dockerfile</code>.</li>
+  <li><strong>Kontainerisasi (<code>Dockerfile</code> &amp; <code>docker/entrypoint.sh</code>):</strong> Menggunakan image <code>php:8.3-apache</code> dengan ekstensi <code>mysqli</code>, <code>intl</code>, <code>gd</code>, <code>zip</code>, <code>opcache</code>, dan <code>pcntl</code>. Skrip <code>entrypoint.sh</code> menyesuaikan port Apache secara dinamis mengikuti variabel lingkungan <code>PORT</code>, menunggu database siap melalui koneksi MySQLi SSL, lalu menjalankan <code>php spark migrate --all</code> dan <code>php spark tiketin:seed-awal</code> secara otomatis saat container menyala.</li>
+  <li><strong>Hosting &amp; Konfigurasi Produksi (Railway):</strong> Menghubungkan repositori GitHub <code>corneliusandika/tiketku</code> ke Railway (build otomatis dari <code>Dockerfile</code>), mengatur variabel lingkungan produksi (<code>CI_ENVIRONMENT=production</code>, <code>app_baseURL</code>, <code>app_forceGlobalSecureRequests=true</code>, <code>PORT=7860</code>, kredensial TiDB Cloud, <code>encryption_key</code>, <code>tiketin_webhookSecret</code>, serta <code>SEED_DEMO=true</code>), dan menerbitkan domain publik HTTPS di <code>https://tiketku-production-ca571996.up.railway.app/</code>.</li>
+</ol>
+
+<h2>6. Catatan Keamanan &amp; Pengujian</h2>
+<ul>
+  <li>Password di-hash menggunakan <code>PASSWORD_DEFAULT</code> (bcrypt) dengan kebijakan kekuatan kata sandi minimal 8 karakter (huruf besar, kecil, angka, dan simbol).</li>
+  <li>CSRF aktif secara global (hanya dikecualikan untuk <code>webhooks/*</code> yang diverifikasi lewat signature HMAC-SHA256), proteksi <em>open redirect</em> setelah login, filter kepemilikan data per role, serta validasi MIME &amp; ukuran pada upload poster.</li>
+  <li>Pengujian otomatis menggunakan <strong>PHPUnit</strong> (<em>unit</em>, <em>database</em>, dan <em>feature tests</em>) mencakup kalkulasi harga, pencegahan <em>overselling</em>, expiry booking, idempotency webhook, validasi QR check-in, CSRF, RBAC, XSS escaping, hingga ekspor PDF dan Excel.</li>
+</ul>
+
+<h2>7. Kesimpulan</h2>
+<p>Aplikasi <strong>TIKETIN</strong> telah berhasil diselesaikan secara menyeluruh—mulai dari perancangan database relasional, implementasi fitur lengkap berbasis CodeIgniter 4 untuk empat peran pengguna, pengujian otomatis, hingga proses kontainerisasi Docker dan deployment ke <em>cloud</em> (Railway + TiDB Cloud) sehingga siap diakses secara publik melalui HTTPS.</p>
+
+<p><br /></p>
+<p>
+  <a href="https://tiketku-production-ca571996.up.railway.app/" target="_blank" rel="noopener">LIVE DEMO</a> |
+  <a href="https://github.com/corneliusandika/tiketku" target="_blank" rel="noopener">LINK CODE (GITHUB)</a> |
+  <a href="https://drive.google.com/file/d/1lm69tPWU0ExAMtho7BAUzvTm5aJXCjvf/view?usp=sharing" target="_blank" rel="noopener">VIDEO DEMO</a>
+</p>
